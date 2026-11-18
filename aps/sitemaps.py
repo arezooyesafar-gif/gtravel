@@ -71,7 +71,7 @@ class hotelSitemap(Sitemap):
     protocol = 'https'
 
     def items(self):
-        return Hotel_Data.objects.all()
+        return Hotel_Data.objects.filter(is_visible=True)
 
     def location(self, obj):
         return obj.get_absolute_url()

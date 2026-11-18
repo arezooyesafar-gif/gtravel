@@ -21,7 +21,7 @@ def hotel_menu(request):
         countries = Country.objects.filter(hotel_country__isnull=False).distinct().order_by('menu_order')
         grouped = {'1': [], '2': [], '3': [], '4': []}
         for idx, country in enumerate(countries):
-            count = Hotel_Data.objects.filter(Hcountry=country).count()
+            count = Hotel_Data.objects.filter(Hcountry=country, is_visible=True).count()
             column = str((idx % 4) + 1)
             grouped[column].append((country, count))
         cached = {

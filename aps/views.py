@@ -1011,7 +1011,7 @@ def AllCountryHotel(request,id, slug):
     PageNumber = request.GET.get('page')
     hotels = paginator.get_page(PageNumber)
     city_set = set(h.Hcity for h in get_all_country_hotels(hotelmenu.id).select_related('Hcity').only('id', 'Hcity'))
-    city_totals = dict(Hotel_Data.objects.filter(Hcity__in=[c.pk for c in city_set]).order_by().values_list('Hcity').annotate(total=M.Count('id')))
+    city_totals = dict(Hotel_Data.objects.filter(Hcity__in=[c.pk for c in city_set], is_visible=True).order_by().values_list('Hcity').annotate(total=M.Count('id')))
     cities_hotels_number = [(c, city_totals.get(c.pk, 0)) for c in city_set]
     formsub = SubscribeForm()
     if request.method == 'POST':
@@ -1074,7 +1074,7 @@ def hotel_search(request):
     tours_country_list = get_tours_country_list()
     all_faqs = faq_home.objects.all()
     theme_setting = index_page.objects.get(id=1)
-    hotels = Hotel_Data.objects.all().order_by('-id')
+    hotels = Hotel_Data.objects.filter(is_visible=True).order_by('-id')
     hotel_name = request.GET.get('hotelname')
     hotel_name_en = request.GET.get('hotelnameen')
     hotel_country = request.GET.get('countryname')
@@ -1853,7 +1853,7 @@ def russia_visa(request):
     top_menu = TourMenu.objects.filter(show_meu=True)
     tours_country_list = get_tours_country_list()
 
-    hotels = Hotel_Data.objects.filter(HotelFeature=True)[:5]
+    hotels = Hotel_Data.objects.filter(HotelFeature=True, is_visible=True)[:5]
     menulist = Country.objects.filter(showInMenu=True)
     context = {
         'Post': item,
