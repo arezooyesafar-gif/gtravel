@@ -11,7 +11,7 @@ from tour.pms_manager import *
 
 @superuser_required(login_url='login')
 def ajax_hotel_list(request):
-    hotellist = get_all_hotels().order_by('-id')
+    hotellist = Hotel_Data.objects.all().order_by('-id')
     if 'hotel_name' in request.GET:
         hotel_name = request.GET['hotel_name']
         if hotel_name:

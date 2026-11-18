@@ -282,7 +282,7 @@ def packages(request):
 
 @superuser_required(login_url='login')
 def package_hotel_list(request):
-    hotels = Hotel_Data.objects.select_related('Hcity').only('HotelName', 'Hcity__Name', 'id')
+    hotels = Hotel_Data.objects.filter(is_visible=True).select_related('Hcity').only('HotelName', 'Hcity__Name', 'id')
     return render(request, 'package/hotel_list.html', {'hotels': hotels})
 
 

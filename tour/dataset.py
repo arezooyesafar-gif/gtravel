@@ -314,7 +314,7 @@ def get_installment_tours_packages():
     return [bulk.get(t.id, []) for t in tours]
 
 def get_all_hotels():
-    return Hotel_Data.objects.all()
+    return Hotel_Data.objects.filter(is_visible=True)
 
 def get_all_gte_hotels():
     return get_all_hotels().filter(satrap_gte=True)
@@ -325,18 +325,18 @@ def get_all_price_hotels():
 
 
 def get_all_city_hotels(city_id):
-    hotels = Hotel_Data.objects.filter(Hcity=city_id).order_by('-id')
+    hotels = Hotel_Data.objects.filter(Hcity=city_id, is_visible=True).order_by('-id')
     return hotels
 
 def get_all_country_hotels(country_id):
-    hotels = Hotel_Data.objects.filter(Hcountry=country_id).order_by('-id')
+    hotels = Hotel_Data.objects.filter(Hcountry=country_id, is_visible=True).order_by('-id')
     return hotels
 
 def get_hotel_countries_hotel_count():
     hotel_number = []
     countries = Country.objects.filter(hotel_country__isnull=False).distinct()
     for i in countries:
-        hotel_num = Hotel_Data.objects.filter(Hcountry=i).count()
+        hotel_num = Hotel_Data.objects.filter(Hcountry=i, is_visible=True).count()
         hotel_number.append(hotel_num)
     return zip(countries, hotel_number)
 
@@ -346,7 +346,7 @@ def get_hotel_cities_hotel_count(country_id):
     for i in get_all_country_hotels(country_id):
         cities.add(i.Hcity)
     for i in cities:
-        hotel_num = Hotel_Data.objects.filter(Hcity=i).count()
+        hotel_num = Hotel_Data.objects.filter(Hcity=i, is_visible=True).count()
         hotel_number.append(hotel_num)
     return zip(cities, hotel_number)
 

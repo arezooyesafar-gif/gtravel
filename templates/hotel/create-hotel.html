@@ -100,6 +100,13 @@
                         <p class="label-text hotel_form"> امتیاز هتل در تریپ ادوایزر </p>
                         {{ form.HotelTpRate }}
                     </div>
+                    <div class="col-lg-12">
+                        <p class="label-text hotel_form"> نمایش هتل در سایت و لیست پکیج </p>
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                            {{ form.is_visible }}
+                            <span>اگر تیک برداشته شود، این هتل در سایت و در لیست انتخاب هتلِ پکیج نمایش داده نمی‌شود</span>
+                        </label>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-9">

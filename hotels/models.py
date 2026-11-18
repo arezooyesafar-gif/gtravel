@@ -135,6 +135,7 @@ class Hotel_Data(models.Model):
         help_text='تنظیم کنید که این صفحه در گوگل دیده شود یا خیر'
     )
     short_url = models.BooleanField(default=False)
+    is_visible = models.BooleanField(default=True)
 
     def save(self, *args, **kwargs):
         from django.utils.text import slugify
