@@ -10,6 +10,7 @@
     <meta name="description" content="آرزوی سفر ارائه دهنده انواع تورهای مسافرتی (داخلی، خارجی، لوکس و نمایشگاهی) به صورت نقد و اقساط، اخذ و مشاوره انواع ویزای توریستی، رزور بلیط و هتل. آرزوی شما را برآورده میکنیم">
     <meta name="keywords" content="تورهای داخلی,تورهای خارجی,تورهای نمایشگاهی,تورهای ارزان قیمت,تور ترکیه,تور روسیه,تور قسطی,تور اقساطی,آرزوی سفر">
     <title>مجله گردشگری | شرکت خدمات مسافررت هوایی و گردشگری آرزوی سفر پارسیان</title>
+<style>h1._all_post_list_header{font-family:yekanbold!important;font-size:22px}h1._all_post_list_header::after{width:50%;top:12px;right:290px;position:absolute;height:8px;opacity:.5;content:'';background:url(/static/asset/images/pattern.png)}@media only screen and (max-width:950px){h1._all_post_list_header::after{width:20%}}._all_post_list_header.search-active::after{display:none}</style>
 </head>
 <body>
 {% include 'ui/base/header.html' %}
@@ -84,14 +85,14 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-9 list_post_">
-                    <h5 class="_all_post_list_header{% if search_query %} search-active{% endif %}">
+                    <h1 class="_all_post_list_header{% if search_query %} search-active{% endif %}">
                         <span><i class="fa fa-bars"></i></span>
                         {% if search_query %}
                             نتایج جستجو برای «{{ search_query }}»
                         {% else %}
-                            مطالب وبلاگ گردشگری
+                            مجله گردشگری آرزوی سفر
                         {% endif %}
-                    </h5>
+                    </h1>
                     <form method="get" action="{% url 'blog' %}" class="blog_search_form_">
                         <input type="text" name="q" value="{{ search_query }}" placeholder="جستجو در مقالات..." class="blog_search_input_" autocomplete="off">
                         <button type="submit" class="blog_search_btn_">

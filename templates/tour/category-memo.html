@@ -1,4 +1,4 @@
-{% load humanize %}
+{% load seo_tags %}{% load humanize %}
 {% load static %}
 {% load jalali_tags %}
 {% load responsive_img %}
@@ -6,9 +6,9 @@
 <html lang="fa-IR" dir="rtl">
 <head>
     {% include 'ui/base/head.html' with skip_material_icons=1 delay_third_party=1 %}
-    <link rel=“canonical” href="">
+    <link rel="canonical" href="{% canonical_url %}"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="{{ category.meta_desc }}">
+    <meta name="description" content="{% if category.meta_desc %}{{ category.meta_desc }}{% else %}سفرنامه‌های {{ category.CatName }}: تجربه‌ها و خاطرات سفر مسافران آرزوی سفر پارسیان{% endif %}">
     <meta name="keywords" content="{{ category.meta_keyword }}">
     <meta name="robots" content="{{ meta_robots|default:'INDEX,FOLLOW' }}">
     {% if category.page_title %}
@@ -27,6 +27,7 @@
             <div class="col-lg-9">
                 {% if data %}
                     <section class="memories">
+<h1 class="blog_sec_title" style="font-size:25px;padding-right:10px;margin:0 0 20px 0;min-height:0;color:#4e99c6">سفرنامه‌های {{ category.CatName }}</h1>
                         {% for memo in data %}
                             <div class="memo-list-card">
                                 <div class="row">

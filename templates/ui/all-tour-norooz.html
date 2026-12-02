@@ -1,18 +1,17 @@
-<!DOCTYPE html>
+{% load seo_tags %}<!DOCTYPE html>
 <html lang="fa-IR" dir="rtl">
 <head>
     {% load static %}
     {% load humanize %}
     {% load jalali_tags %}
     <meta charset="UTF-8">
-    <link rel=“canonical” href=“https://arezoosafar.com/all-tour”/>
-    <meta name="description"
-          content="مجله گردشگری آرزوی سفر راهنمای سفر به تمامی نقاط جهان. اطلاعات جاذبه های گردشگری، مکان های دیدنی، بناهای تاریخی، مراکز خرید، تفریحات و سرگرمی">
+    <link rel="canonical" href="{% canonical_url %}"/>
+    <meta name="description" content="تور نوروز ۱۴۰۶ با پرواز مستقیم؛ تور نوروزی روسیه، تایلند، ترکیه و ... به‌صورت نقد و اقساطی | آرزوی سفر پارسیان">
     <meta name="keywords" content="جاذبه های گردشگری, مکان های دیدنی,بناهای تاریخی,آرزوی سفر،تور قسطی ، تور اقساطی">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% include 'ui/base/head.html' %}
-    <title> لیست تور های نوروزی ساتراپ </title>
+    <title>تور نوروز ۱۴۰۶ | لیست تورهای نوروزی آرزوی سفر پارسیان</title>
 </head>
 <body>
 {% include 'ui/base/header.html' %}
@@ -51,7 +50,7 @@
 {#</section>#}
 <section class="country_list">
     <div class="container">
-        <h5 class="blog_sec_title">مقصد خود را انتخاب کنید:</h5>
+        <h1 class="blog_sec_title" style="font-size:25px;padding-right:10px;margin-top:20px;margin-bottom:0;min-height:0;color:#4e99c6">تور نوروز ۱۴۰۶</h1>
         <p class="spacial_tour_subtitle_">سفر هیجان انگیز شما از اینجا شروع میشود. کافی است یک مقصد را انتخاب کنید</p>
         <div class="owl-one owl-carousel owl-theme">
                 {% if countries %}

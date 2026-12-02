@@ -1,10 +1,10 @@
-<html lang="fa-IR" dir="rtl">
+{% load seo_tags %}<html lang="fa-IR" dir="rtl">
 <head>{% load static %}{% load humanize %}{% load jalali_tags %}{% load webp_converter %}
     {% include 'ui/mobile/base/head.html' %}
-    <link rel=“canonical” href=""/>
-    <meta name="description" content="">
+    <link rel="canonical" href="{% canonical_url %}"/>
+    <meta name="description" content="تور نوروز ۱۴۰۶ با پرواز مستقیم؛ تور نوروزی روسیه، تایلند، ترکیه و ... به‌صورت نقد و اقساطی | آرزوی سفر پارسیان">
     <meta name="keywords" content="">
-    <title>ساتراپ | لیست آخرین تورهای نوروزی</title>
+    <title>آرزوی سفر پارسیان | تور نوروز ۱۴۰۶ و لیست آخرین تورهای نوروزی</title>
 </head>
 <body>
 {% include 'ui/mobile/base/header.html' %}
@@ -12,7 +12,7 @@
 {#</section>#}
 <section style="height: 180px;" class="destenation_selector_ tour_list_page">
     <div class="container">
-        <h5 class="sec_title">مقصد خود را انتخاب کنید:</h5>
+        <h1 class="sec_title" style="font-size:18px;font-family:PeydaSemiB;font-weight:500;line-height:1.2;margin:0 0 .5rem 0">تور نوروز ۱۴۰۶</h1>
         <div class="large-12 columns">
             <div class="owl-one owl-carousel owl-theme">
                 {% if countries %}

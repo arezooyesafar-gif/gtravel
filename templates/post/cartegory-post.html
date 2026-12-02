@@ -1,19 +1,20 @@
-{% load humanize %}
+{% load seo_tags %}{% load humanize %}
 {% load static %}
 {% load jalali_tags %}
 <!DOCTYPE html>
 <html lang="fa-IR" dir="rtl">
 <head>
     {% include 'ui/base/head.html' %}
-    <link rel=“canonical” href="">
+    <link rel="canonical" href="{% canonical_url %}"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="{{ category.meta_desc }}">
+    <meta name="description" content="{% if category.meta_desc %}{{ category.meta_desc }}{% else %}مطالب گردشگری {{ category.CatName }}: راهنمای سفر، جاهای دیدنی و نکات سفر | آرزوی سفر پارسیان{% endif %}">
     <meta name="keywords" content="{{ category.meta_keyword }}">
     {% if category.page_title %}
-        <title>{{ category.page_title }}</title>
+        <title>{{ category.page_title }}{% if data.number > 1 %} – صفحه {{ data.number }}{% endif %}</title>
     {% else %}
-        <title>مجله گردشگری | {{ category }} |شرکت خدمات مسافرت هوایی و گردشگری آرزوی سفر پارسیان</title>
+        <title>مجله گردشگری | {{ category }} |شرکت خدمات مسافرت هوایی و گردشگری آرزوی سفر پارسیان{% if data.number > 1 %} – صفحه {{ data.number }}{% endif %}</title>
     {% endif %}
+<style>h1._all_post_list_header{font-family:yekanbold!important;font-size:22px}h1._all_post_list_header::after{width:50%;top:12px;right:290px;position:absolute;height:8px;opacity:.5;content:'';background:url(/static/asset/images/pattern.png)}@media only screen and (max-width:950px){h1._all_post_list_header::after{width:20%}}._all_post_list_header.search-active::after{display:none}</style>
 </head>
 <body>
 {% include 'ui/base/header.html' %}
@@ -91,10 +92,10 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-9 list_post_">
-                    <h5 class="_all_post_list_header">
+                    <h1 class="_all_post_list_header">
                         <span><i class="fa fa-bars"></i></span>
-                        مطالب وبلاگ گردشگری
-                    </h5>
+                        مطالب گردشگری {{ category.CatName }}
+                    </h1>
                     {% for post in data %}
                         <a href="/blog/{{ post.id }}/{{ post.slug }}">
                         <div class="post_body_">

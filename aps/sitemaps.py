@@ -1,10 +1,36 @@
 from django.contrib.sitemaps import Sitemap
+from django.urls import reverse
 from tour.models import *
 from blog.models import *
 from hotels.models import *
 
 
-class blogSitemap(Sitemap):
+def _norm_path(p):
+    from urllib.parse import unquote, urlsplit
+    p = unquote(urlsplit(p).path if '://' in p else p.split('?')[0])
+    if len(p) > 1:
+        p = p.rstrip('/')
+    return p or '/'
+
+
+def _redirected_paths():
+    try:
+        from staff.models import RedirectRule
+        return {_norm_path(x) for x in RedirectRule.objects.values_list('old_path', flat=True)}
+    except Exception:
+        return set()
+
+
+class RedirectAwareSitemap(Sitemap):
+    def get_urls(self, page=1, site=None, protocol=None):
+        urls = super().get_urls(page=page, site=site, protocol=protocol)
+        blocked = _redirected_paths()
+        if not blocked:
+            return urls
+        return [u for u in urls if _norm_path(u['location']) not in blocked]
+
+
+class blogSitemap(RedirectAwareSitemap):
     changefreq = "weekly"
     priority = 0.8
     protocol = 'https'
@@ -27,7 +53,7 @@ class blogSitemap(Sitemap):
     def location(self, obj):
         return '/blog/%s/%s' % (obj.id, obj.slug)
 
-class tourContrySitemap(Sitemap):
+class tourContrySitemap(RedirectAwareSitemap):
     changefreq = "daily"
     priority = 1.0
     protocol = 'https'
@@ -39,7 +65,7 @@ class tourContrySitemap(Sitemap):
     def location(self, obj):
         return '/%s/%s/all-tour' % (obj.slug, obj.id)
 
-class tourCitySitemap(Sitemap):
+class tourCitySitemap(RedirectAwareSitemap):
     changefreq = "daily"
     priority = 1.0
     protocol = 'https'
@@ -51,7 +77,7 @@ class tourCitySitemap(Sitemap):
     def location(self, obj):
         return '/%s/%s/city-tours' % (obj.slug, obj.id)
 
-class tourSitemap(Sitemap):
+class tourSitemap(RedirectAwareSitemap):
     changefreq = "daily"
     priority = 1.0
     protocol = 'https'
@@ -65,7 +91,7 @@ class tourSitemap(Sitemap):
     def location(self, obj):
         return '/tour/%s/%s' % (obj.id, obj.Slug)
 
-class hotelSitemap(Sitemap):
+class hotelSitemap(RedirectAwareSitemap):
     changefreq = "daily"
     priority = 1.0
     protocol = 'https'
@@ -76,7 +102,7 @@ class hotelSitemap(Sitemap):
     def location(self, obj):
         return obj.get_absolute_url()
 
-class hotelCountrySitemap(Sitemap):
+class hotelCountrySitemap(RedirectAwareSitemap):
     changefreq = "daily"
     priority = 1.0
     protocol = 'https'
@@ -87,7 +113,7 @@ class hotelCountrySitemap(Sitemap):
     def location(self, obj):
         return '/all-country-hotel/%s/%s' % (obj.id, obj.slug)
 
-class hotelCitySitemap(Sitemap):
+class hotelCitySitemap(RedirectAwareSitemap):
     changefreq = "daily"
     priority = 1.0
     protocol = 'https'
@@ -98,14 +124,14 @@ class hotelCitySitemap(Sitemap):
     def location(self, obj):
         return '/all-hotel/%s/%s' % (obj.id, obj.slug)
 
-class StaticSitemap(Sitemap):
+class StaticSitemap(RedirectAwareSitemap):
     changefreq = "monthly"
     priority = 1.0
     protocol = 'https'
 
     def items(self):
         return ['index-page', 'blog', "all-hotel",
-            "all-tour", "norooz_tours", "installment_tours",
+            "all-tour", "norooz_tours",
             "about-us", "contact-us",]
 
     def location(self, item):

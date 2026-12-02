@@ -1,4 +1,4 @@
-{% load humanize %}
+{% load seo_tags %}{% load humanize %}
 {% load static %}
 {% load jalali_tags %}
 {% load responsive_img %}
@@ -6,10 +6,9 @@
 <html lang="fa-IR" dir="rtl">
 <head>
     {% include 'ui/base/head.html' with skip_material_icons=1 delay_third_party=1 %}
-    <link rel=“canonical” href=“https://arezoosafar.com/read-jounery/{{ Memo.id }}”/>
+    <link rel="canonical" href="https://arezoosafar.com/read-jounery/{{ Memo.id }}"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description"
-          content="آرزوی سفر ارائه دهنده انواع تورهای مسافرتی (داخلی، خارجی، لوکس و نمایشگاهی) به صورت نقد و اقساط، اخذ و مشاوره انواع ویزای توریستی، رزور بلیط و هتل. آرزوی شما را برآورده میکنیم">
+    <meta name="description" content="{% with d=Memo.Message|plain_text %}{% if d %}{{ d|truncatechars:150 }}{% else %}سفرنامه {{ Memo.Name }} {{ Memo.Family }} | آرزوی سفر پارسیان{% endif %}{% endwith %}">
     <meta name="keywords"
           content="تورهای داخلی,تورهای خارجی,تورهای نمایشگاهی,تورهای ارزان قیمت,تور ترکیه,تور روسیه,تور قسطی,تور اقساطی,آرزوی سفر">
     <title> سفرنامه - {{ Memo.Name }} {{ Memo.Family }} | شرکت خدمات مسافرت هوایی و گردشگری آرزو سفر پارسیان</title>
