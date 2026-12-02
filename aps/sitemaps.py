@@ -8,15 +8,24 @@ from hotels.models import *
 def _norm_path(p):
     from urllib.parse import unquote, urlsplit
     p = unquote(urlsplit(p).path if '://' in p else p.split('?')[0])
-    if len(p) > 1:
-        p = p.rstrip('/')
     return p or '/'
+
+
+def _strip_slash(p):
+    return p.rstrip('/') or '/'
 
 
 def _redirected_paths():
     try:
         from staff.models import RedirectRule
-        return {_norm_path(x) for x in RedirectRule.objects.values_list('old_path', flat=True)}
+        blocked = set()
+        for old, new in RedirectRule.objects.values_list('old_path', 'new_path'):
+            old_p = _norm_path(old or '')
+            new_p = _norm_path(new) if new else ''
+            if new_p and _strip_slash(new_p) == _strip_slash(old_p):
+                continue
+            blocked.add(old_p)
+        return blocked
     except Exception:
         return set()
 
@@ -24,10 +33,19 @@ def _redirected_paths():
 class RedirectAwareSitemap(Sitemap):
     def get_urls(self, page=1, site=None, protocol=None):
         urls = super().get_urls(page=page, site=site, protocol=protocol)
-        blocked = _redirected_paths()
-        if not blocked:
+        try:
+            blocked = _redirected_paths()
+            if not blocked:
+                return urls
+            kept = []
+            for u in urls:
+                p = _norm_path(u['location'])
+                if p in blocked or (p + '/') in blocked:
+                    continue
+                kept.append(u)
+            return kept
+        except Exception:
             return urls
-        return [u for u in urls if _norm_path(u['location']) not in blocked]
 
 
 class blogSitemap(RedirectAwareSitemap):

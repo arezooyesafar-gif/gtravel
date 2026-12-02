@@ -9,7 +9,7 @@
     <link rel="canonical" href="{% canonical_url %}"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="{{ PMemories.metaKeyword }}">
-    <meta name="description" content="{{ PMemories.metaDescription }}">
+    <meta name="description" content="{% with d=PMemories.Message|plain_text %}{% if d %}{{ d|truncatechars:150 }}{% else %}{{ PMemories.metaDescription|default:'' }}{% endif %}{% endwith %}">
     {% include 'ui/base/head.html' %}
     {% if PMemories.headline %}
         <title>{{ PMemories.headline }}</title>
