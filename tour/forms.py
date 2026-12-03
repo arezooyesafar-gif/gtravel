@@ -579,7 +579,7 @@ class CreateTourForm(forms.ModelForm):
 
     class Meta:
         model = Tour
-        exclude = ['Creator', 'updateDate']
+        exclude = ['coming_soon', 'Creator', 'updateDate']
 
 
 class CreatePackageForm(forms.ModelForm):

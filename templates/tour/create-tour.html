@@ -21,6 +21,7 @@
                             <div class="card-tools">
                                 {% if Data %}
                                     <a href="{% url 'create-tour' %}" class="link">ایجاد تور</a>
+                                    {% if Data.id %}<button type="button" class="link m-r-20" style="background:none;border:0;padding:0;cursor:pointer;font-weight:bold;color:{% if Data.coming_soon %}#e85347{% else %}#1ee0ac{% endif %}" onclick="var f=document.createElement('form');f.method='post';f.action='{% url 'tour-toggle-coming-soon' Data.id %}';var i=document.createElement('input');i.type='hidden';i.name='csrfmiddlewaretoken';i.value=document.querySelector('[name=csrfmiddlewaretoken]').value;f.appendChild(i);document.body.appendChild(f);f.submit();">{% if Data.coming_soon %}لغو حالت «به‌زودی» در سایت{% else %}نمایش «به‌زودی» در سایت{% endif %}</button>{% endif %}
                                 {% endif %}
                                 <a href="{% url 'tour-list' %}" class="link m-r-20"> لیست تور ها</a>
                             </div>

@@ -651,3 +651,16 @@ def delete_api_partner(request, id):
     partner = ApiPartner.objects.get(id=id)
     partner.delete()
     return redirect('api-partner-list')
+
+
+@superuser_required(login_url='login')
+def toggle_tour_coming_soon(request, id):
+    tour = Tour.objects.get(id=id)
+    if request.method == 'POST':
+        tour.coming_soon = not tour.coming_soon
+        tour.save(update_fields=['coming_soon'])
+        if tour.coming_soon:
+            messages.success(request, 'حالت «به‌زودی» برای این تور فعال شد')
+        else:
+            messages.success(request, 'حالت «به‌زودی» برای این تور غیرفعال شد')
+    return redirect('update-tour', tour.id)

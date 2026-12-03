@@ -292,6 +292,7 @@ class Tour(models.Model):
         verbose_name='دسته‌بندی‌های سفارشی'
     )
     force_pub = models.BooleanField(default=False, verbose_name='نمایش تور تاریخ گذشته')
+    coming_soon = models.BooleanField(default=False, verbose_name='به زودی')
 
 
     def __str__(self):
