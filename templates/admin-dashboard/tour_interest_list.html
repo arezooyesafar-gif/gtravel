@@ -36,6 +36,7 @@
                                 {% if item.page_type == 'country' %}کشور
                                 {% elif item.page_type == 'city' %}شهر
                                 {% elif item.page_type == 'category' %}دسته‌بندی
+                                {% elif item.page_type == 'coming_soon' %}تور به‌زودی
                                 {% else %}{{ item.page_type }}{% endif %}
                             </td>
                             <td>{{ item.created_at|date:"Y/m/d H:i" }}</td>
