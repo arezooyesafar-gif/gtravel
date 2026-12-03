@@ -1247,7 +1247,7 @@ def BlogPage(request):
             )
         ).order_by('title_match', '-PubDate')
     else:
-        all_posts = blogPosts.objects.filter(Publish=True).only('Title', 'Category', 'Image').order_by('-PubDate') 
+        all_posts = blogPosts.objects.filter(Publish=True).only('Title', 'Category', 'Image').order_by('-modified_date', '-PubDate') 
     categories = PostCategory.objects.all()
     ch_categories = PostCategory.objects.exclude(parentCat=None)
     ch_cat_number = []
@@ -1295,11 +1295,11 @@ def CategoryPost(request, id, slug):
         ch_cat_number.append(PostCategory.objects.filter(parentCat=i).count())
     parent_categories = zip(categories, ch_cat_number)
     subcat = PostCategory.objects.filter(parentCat=category)
-    posts = blogPosts.objects.filter(Category=category, Publish=True).order_by('-id')
+    posts = blogPosts.objects.filter(Category=category, Publish=True).order_by('-modified_date', '-id')
     data = []
     all_posts = []
     for i in subcat:
-        data.append(blogPosts.objects.filter(Category=i, Publish=True).order_by('-id'))
+        data.append(blogPosts.objects.filter(Category=i, Publish=True).order_by('-modified_date', '-id'))
     for i in data:
         for j in i:
             all_posts.append(j)
