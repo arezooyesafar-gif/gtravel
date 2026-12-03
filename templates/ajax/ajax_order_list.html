@@ -23,7 +23,7 @@
             <td class="TbCells">{{ order.Family }}</td>
             <td class="TbCells">{{ order.Mobile }}</td>
             <td class="TbCells">{{ order.OrderCode }}</td>
-            <td class="TbCells">{{ order.OrderTour }}</td>
+            <td class="TbCells">{{ order.OrderTour|default:order.tour_title }}</td>
             <td class="TbCells">{{ order.OrderPack }}</td>
             <td class="TbCells">
                 {% if order.View %}

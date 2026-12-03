@@ -49,7 +49,7 @@
                             <td class="tb-header">ارسال مدارک</td>
                         </tr>
                         <tr class="order-detail-">
-                            <td class="tb-detail">{{ Order.OrderTour | truncatechars:25 }}</td>
+                            <td class="tb-detail">{{ Order.OrderTour|default:Order.tour_title| truncatechars:25 }}</td>
                             <td class="tb-detail">{{ Order.Name }} {{ Order.Family }} </td>
                             <td class="tb-detail"> {{ Order.OrderTime | to_jalali:'%H:%M - %Y/%m/%d' }} </td>
                             <td class="tb-detail">{{ Order.OrderCode }}</td>

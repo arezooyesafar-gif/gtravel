@@ -75,7 +75,7 @@
                                     {% if forloop.counter <= 10 %}
                                     <tr class="order-detail-">
                                         <td class="tb-detail">{{ forloop.counter }}</td>
-                                        <td class="tb-detail">{{ o.OrderTour | truncatechars:25 }}</td>
+                                        <td class="tb-detail">{{ o.OrderTour|default:o.tour_title| truncatechars:25 }}</td>
                                         <td class="tb-detail">{{ o.Name }} {{ o.Family }} </td>
                                         <td class="tb-detail"> {{ o.OrderTime | to_jalali:'%H:%M - %Y/%m/%d' }} </td>
                                         <td class="tb-detail"></td>

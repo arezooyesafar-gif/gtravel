@@ -52,7 +52,7 @@
                             <div class="oi-item oi-item-wide">
                                 <span class="oi-label">تور انتخابی</span>
                                 <span class="oi-value">
-                                    <a class="oi-tour-link" href="/tour/{{ Order.OrderTour.id }}/{{ Order.OrderTour.Slug }}">{{ Order.OrderTour.Title }}</a>
+                                    <a class="oi-tour-link" href="/tour/{{ Order.OrderTour.id }}/{{ Order.OrderTour.Slug }}">{{ Order.OrderTour.Title|default:Order.tour_title }}</a>
                                 </span>
                             </div>
                             <div class="oi-item">

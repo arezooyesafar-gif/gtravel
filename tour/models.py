@@ -736,8 +736,9 @@ class TourOrder(models.Model):
         related_name='orders', verbose_name='ثبت‌شده از طریق آژانس (API)'
     )
     OrderTime = models.DateTimeField(null=True, blank=True)
-    OrderTour = models.ForeignKey(Tour, on_delete=models.CASCADE)
-    Orderpackage = models.ForeignKey(Package, on_delete=models.CASCADE, null=True, blank=True)
+    OrderTour = models.ForeignKey(Tour, on_delete=models.SET_NULL, null=True, blank=True)
+    tour_title = models.CharField(max_length=500, blank=True, default='', editable=False, verbose_name='عنوان تور')
+    Orderpackage = models.ForeignKey(Package, on_delete=models.SET_NULL, null=True, blank=True)
     Name = models.CharField(max_length=300)
     Family = models.CharField(max_length=300)
     Mobile = models.CharField(max_length=15)
@@ -840,3 +841,15 @@ class ApiPartner(models.Model):
         verbose_name = 'کلید دسترسی API تور'
         verbose_name_plural = 'کلیدهای دسترسی API تور'
 
+
+from django.db.models.signals import pre_save as _keep_orders_pre_save
+from django.dispatch import receiver as _keep_orders_receiver
+
+
+@_keep_orders_receiver(_keep_orders_pre_save, sender=TourOrder)
+def _tour_order_title_snapshot(sender, instance, **kwargs):
+    if instance.OrderTour_id and not instance.tour_title:
+        try:
+            instance.tour_title = (instance.OrderTour.Title or '')[:500]
+        except Exception:
+            pass
