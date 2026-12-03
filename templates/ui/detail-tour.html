@@ -55,9 +55,9 @@
     <main>
     <section class="">
         <div class="container">
-            {% if Tour.coming_soon %}<p class="tour_coming_soon_note" style="margin:15px 0;padding:10px 15px;background:#fff8e1;border:1px solid #ffe08a;border-radius:8px;color:#7a5b00;font-size:15px;line-height:1.9;text-align:center">این تور به‌زودی اجرا می‌شود و در حال حاضر در دسترس نیست؛ شماره تماس خود را ثبت کنید تا به محض موجود شدن با شما تماس بگیریم.</p>{% endif %}
             <div class="row">
                 <div class="col-lg-12">
+                    {% if Tour.coming_soon %}<style>.tour_coming_soon_note{margin:100px 0 12px}.tour_coming_soon_note+img.tour-img{margin-top:0}@media only screen and (max-width:950px){.tour_coming_soon_note{margin-top:70px}}</style><p class="tour_coming_soon_note" style="padding:10px 15px;background:#fff8e1;border:1px solid #ffe08a;border-radius:8px;color:#7a5b00;font-size:15px;line-height:1.9;text-align:center">این تور به‌زودی اجرا می‌شود و در حال حاضر در دسترس نیست؛ شماره تماس خود را ثبت کنید تا به محض موجود شدن با شما تماس بگیریم.</p>{% endif %}
                     {% if Tour.tour_main %}
                         <img class="tour-img" src="{% img_url_at Tour.tour_main 1200 %}"
                              srcset="{% srcset_for Tour.tour_main "480,768,1200" %}"
