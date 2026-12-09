@@ -6,7 +6,7 @@
             <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="#fff"></path>
             <path d="M16 4l.5 1.4L18 6l-1.5.6L16 8l-.5-1.4L14 6l1.5-.6L16 4z" fill="#fff"></path>
         </svg>
-        {% with hbx_nights=Cities|nights_in_city:hbx_hotel.Hcity %}
+        {% with hbx_nights=Cities|package_nights:i|slot_nights:hbx_key %}
             {% if hbx_nights %}
                 <div class="hbx-nights-num">{{ hbx_nights|persian_digits }} شب</div>
                 <div class="hbx-nights-divider"></div>

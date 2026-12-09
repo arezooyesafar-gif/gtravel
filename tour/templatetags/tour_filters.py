@@ -139,3 +139,39 @@ def nights_in_city(cities, city):
         if nights > 0:
             total += nights
     return total or ''
+
+
+_HOTEL_SLOTS = (('', 'HotelName'), ('m', 'Mhotel'), ('m1', 'M1hotel'), ('m2', 'M2hotel'), ('m3', 'M3hotel'))
+
+
+def _stay_nights(value):
+    try:
+        return int(str(value or '').strip())
+    except (TypeError, ValueError):
+        return 0
+
+
+@register.filter
+def package_nights(cities, package):
+    hotels = [(key, getattr(package, field, None)) for key, field in _HOTEL_SLOTS]
+    hotels = [(key, hotel) for key, hotel in hotels if hotel is not None]
+    stays = [city for city in (cities or []) if _stay_nights(getattr(city, 'NightCount', '')) > 0]
+    out = {}
+    if hotels and len(stays) == len(hotels):
+        for (key, hotel), city in zip(hotels, stays):
+            out[key] = _stay_nights(city.NightCount)
+        return out
+    used = {}
+    for key, hotel in hotels:
+        city_id = getattr(hotel, 'Hcity_id', None)
+        same = [city for city in stays if getattr(city, 'CtName_id', None) == city_id]
+        n = used.get(city_id, 0)
+        if n < len(same):
+            out[key] = _stay_nights(same[n].NightCount)
+        used[city_id] = n + 1
+    return out
+
+
+@register.filter
+def slot_nights(nights, key):
+    return (nights or {}).get(key or '', '')
