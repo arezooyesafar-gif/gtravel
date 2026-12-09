@@ -105,7 +105,7 @@ def ajax_country_media_list(request):
 def ajax_country_faq_list(request):
     country_id = request.GET.get('country_id')
     faq_list = get_all_country_faq(country_id)
-    paginator = Paginator(faq_list, 5)
+    paginator = Paginator(faq_list, 20)
     page = request.GET.get('page')
     faq_list = paginator.get_page(page)
     context = {
@@ -116,7 +116,7 @@ def ajax_country_faq_list(request):
 def ajax_country_hotel_faq_list(request):
     country_id = request.GET.get('country_id')
     faq_list = hotel_faq_Country.objects.filter(Countryfaq=country_id)
-    paginator = Paginator(faq_list, 5)
+    paginator = Paginator(faq_list, 20)
     page = request.GET.get('page')
     faq_list = paginator.get_page(page)
     context = {
@@ -128,7 +128,7 @@ def ajax_country_hotel_faq_list(request):
 def ajax_city_faq_list(request):
     city_id = request.GET.get('city_id')
     faq_list = get_all_city_faq(city_id)
-    paginator = Paginator(faq_list, 5)
+    paginator = Paginator(faq_list, 20)
     page = request.GET.get('page')
     faq_list = paginator.get_page(page)
     context = {
@@ -139,7 +139,7 @@ def ajax_city_faq_list(request):
 def ajax_city_hotel_faq_list(request):
     city_id = request.GET.get('city_id')
     faq_list = hotel_faq_city.objects.filter(Cityfaq=city_id)
-    paginator = Paginator(faq_list, 5)
+    paginator = Paginator(faq_list, 20)
     page = request.GET.get('page')
     faq_list = paginator.get_page(page)
     context = {

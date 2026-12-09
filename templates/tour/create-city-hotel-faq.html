@@ -145,4 +145,19 @@
             })
         </script>
     </div>
+<script>
+    $(document).on('click', '.js-faq-del', function (e) {
+        e.preventDefault();
+        if (!confirm('این سوال حذف شود؟')) {
+            return;
+        }
+        var box = $('#faq_list_city');
+        var page = box.find('.page-item.active').data('page') || 1;
+        $.get(this.href).always(function () {
+            $.get('/dashboard/ajax_city_hotel_faq_list/?city_id=' + {{ city.id }}, {page: page}, function (d) {
+                box.html(d);
+            });
+        });
+    });
+</script>
 {% endblock %}

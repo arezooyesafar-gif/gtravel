@@ -29,7 +29,8 @@ ACTIVE = {
 TOUR_ID_URLS = ('update-tour', 'tour_date_plan', 'tour-city-list', 'add-to-package', 'add_trip_plan', 'add_related_tour')
 
 CSS = (
-    '.ats{position:sticky;top:0;z-index:60;margin:24px 0 20px;padding:10px 12px;background:#fff;'
+    '.ats-wrap{margin:24px 0 20px}'
+    '.ats{position:relative;z-index:60;box-sizing:border-box;padding:10px 12px;background:#fff;'
     'border:1px solid #e5e9f2;border-radius:12px;box-shadow:0 6px 18px rgba(28,43,70,.07);direction:rtl}'
     '.ats-list{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:thin}'
     '.ats-list li{flex:0 0 auto}'
@@ -50,6 +51,15 @@ CSS = (
     '.ats-trip b.on{color:#1ee0ac}.ats-trip b.off{color:#e85347}'
     '.ats-trip button{border:0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;color:#fff}'
     '.ats-trip button.to-off{background:#e85347}.ats-trip button.to-on{background:#1ee0ac}'
+    '.ats.ats-fix{position:fixed;top:0;z-index:1000;border-radius:0 0 12px 12px}'
+)
+
+JS = (
+    '(function(){var w=document.currentScript.previousElementSibling,p=w.firstElementChild,n=w.lastElementChild;'
+    'function f(){var r=p.getBoundingClientRect();if(r.top<0){p.style.height=n.offsetHeight+"px";n.classList.add("ats-fix");'
+    'n.style.left=r.left+"px";n.style.width=r.width+"px";}else{n.classList.remove("ats-fix");p.style.height="";'
+    'n.style.left="";n.style.width="";}}'
+    'addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f();})();'
 )
 
 
@@ -119,5 +129,6 @@ def tour_steps(context):
                 '<button type="submit" class="{}">{}</button></form></div>',
                 'on' if on else 'off', 'فعال' if on else 'غیرفعال', action, get_token(request),
                 'to-off' if on else 'to-on', 'غیرفعال کردن برنامه سفر' if on else 'فعال کردن برنامه سفر')
-    return format_html('<style>{}</style><nav class="ats" aria-label="مراحل تور"><ul class="ats-list">{}</ul>{}</nav>',
-                       mark_safe(CSS), mark_safe(''.join(str(i) for i in items)), trip)
+    return format_html('<style>{}</style><div class="ats-wrap"><div class="ats-ph"></div>'
+                       '<nav class="ats" aria-label="مراحل تور"><ul class="ats-list">{}</ul>{}</nav></div><script>{}</script>',
+                       mark_safe(CSS), mark_safe(''.join(str(i) for i in items)), trip, mark_safe(JS))

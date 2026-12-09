@@ -125,14 +125,16 @@ def update_country_faq(request, id):
 @superuser_required(login_url='login')
 def delete_country_hotel_faq(request, id):
     faq = hotel_faq_Country.objects.get(id=id)
+    country = faq.Countryfaq_id
     faq.delete()
-    return redirect('country_list')
+    return redirect('create_hotel_country_faq', country) if country else redirect('country_list')
 
 @superuser_required(login_url='login')
 def delete_country_faq(request, id):
     faq = FAQ.objects.get(id=id)
+    country = faq.Countryfaq_id
     faq.delete()
-    return redirect('country_list')
+    return redirect('create-faq', country) if country else redirect('country_list')
 
 @superuser_required(login_url='login')
 def country_hotel_faq_list(request, id):
