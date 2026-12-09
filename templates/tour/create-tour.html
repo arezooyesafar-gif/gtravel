@@ -1,6 +1,7 @@
 ﻿{% extends 'admin-dashboard/base/base.html' %}
 {% load jalali_tags %}
 {% block Main %}
+    {% load arezoo_tour_steps %}{% tour_steps %}
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         <div class="row m-t-40">

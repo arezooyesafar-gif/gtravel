@@ -66,6 +66,7 @@ urlpatterns = [
     path('create-tour', create_tour, name='create-tour'),
     path('tour-list', tour_list, name='tour-list'),
     path('update-tour/<int:id>', update_tour, name='update-tour'),
+    path('tour-toggle-trip-plan/<int:id>', toggle_tour_trip_plan, name='tour-toggle-trip-plan'),
     path('tour-toggle-coming-soon/<int:id>', toggle_tour_coming_soon, name='tour-toggle-coming-soon'),
     path('delet-tour/<int:id>', delete_tour, name='delet-tour'),
     path('create-tour-menu', TourMenuCreate, name='create-tour-menu'),

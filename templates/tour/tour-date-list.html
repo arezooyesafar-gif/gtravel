@@ -1,5 +1,6 @@
 {% extends 'admin-dashboard/base/base.html' %}
 {% block Main %}
+    {% load arezoo_tour_steps %}{% tour_steps %}
     {% load humanize %}
     {% load jalali_tags %}
     <form method="POST" enctype="multipart/form-data">

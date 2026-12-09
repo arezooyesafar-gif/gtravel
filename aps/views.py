@@ -701,6 +701,8 @@ def TourDetail(request,id, Slug):
     if selected_dp is None and base_date_plan:
         selected_dp = base_date_plan
     tipe_plan = TripPlan.objects.filter(tour=tour).order_by('id')
+    if not getattr(tour, 'show_trip_plan', True):
+        tipe_plan = TripPlan.objects.none()
     cities = list(TourCity.objects.filter(TourName_id=tour.id).select_related('Airline', 'FromAirport', 'ToAirport'))
     exclusive_filter = Q(exclusive_date_plan__isnull=True)
     if selected_dp:
