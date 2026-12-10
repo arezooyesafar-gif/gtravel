@@ -1137,7 +1137,7 @@ def HotelDetail(request, Slug, id=None):
         tour_city = hotel.Hcity
     elif packages:
         tour_city = max(packages, key=lambda p: p.TourName_id).TourName.Tcity
-    if tour_city is None and (Tour.objects.filter(Tcountry_id=hotel.Hcountry_id, PubTour=True).exists()
+    if (Tour.objects.filter(Tcountry_id=hotel.Hcountry_id, PubTour=True).exists()
             or related_tour_city.objects.filter(country_id=hotel.Hcountry_id, tour__PubTour=True).exists()):
         tour_country = hotel.Hcountry
     Hotel_Data.objects.filter(pk=hotel.pk).update(viewCount=M.F('viewCount') + 1)

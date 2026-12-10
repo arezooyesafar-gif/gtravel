@@ -570,9 +570,11 @@
                 </div>
                 {% if tour_city %}
                 <a class="hotel-tour-link" href="{% url 'city-tours' tour_city.slug tour_city.id %}">مشاهده تور {{ tour_city.Name }}</a>
-                {% elif tour_country %}
+                {% endif %}
+                {% if tour_country %}
                 <a class="hotel-tour-link" href="{% url 'all-tour-country' tour_country.slug tour_country.id %}">مشاهده تور {{ tour_country.TitleC }}</a>
-                {% else %}
+                {% endif %}
+                {% if not tour_city and not tour_country %}
                 <a class="hotel-tour-link" href="{% url 'all-tour' %}">مشاهده همه تورها</a>
                 {% endif %}
             </div>
