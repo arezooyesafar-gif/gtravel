@@ -1,0 +1,16 @@
+{% load humanize l10n tour_filters %}
+{% if price %}
+    <span class="tour-price-row{% if price.is_estimate and price.total_toman != None %} tour-price-tooltip{% endif %}"
+          {% if price.is_estimate and price.total_toman != None %}tabindex="0"
+          aria-describedby="tour-price-estimate-{{ tour_id|unlocalize }}-{{ card_variant }}" onclick="this.focus()"{% endif %}>
+        {% if not hide_label %}<span class="lable-txt tour-price-label">شروع قیمت از:</span>{% endif %}
+        {% if price.price %}<span>{{ price.price|intcomma|persian_digits }} {{ price.currency }}</span>{% endif %}
+        {% if price.price_dollar %}{% if price.price %} + {% endif %}<span>{{ price.price_dollar|intcomma|persian_digits }} {{ price.currency_foreign }}</span>{% endif %}
+        {% if price.is_estimate and price.total_toman != None %}
+            <span id="tour-price-estimate-{{ tour_id|unlocalize }}-{{ card_variant }}"
+                  class="tour-price-tooltip__value" role="tooltip">معادل تقریبی: {{ price.total_toman|intcomma|persian_digits }} تومان</span>
+        {% endif %}
+    </span>
+{% else %}
+    <span class="lable-txt">قیمت قابل رزرو در دسترس نیست.</span>
+{% endif %}

@@ -1,0 +1,49 @@
+{% extends 'admin-dashboard/base/base.html' %}
+{% block Main %}
+    <div class="card m-t-40">
+        <div class="card-inner border-bottom card-title-group">
+            <h1 class="h5 mb-0">ویرایش صفحه تورهای نوروز</h1>
+            <div class="card-tools">
+                <a class="link ms-3" href="{% url 'norooz_tours' %}" target="_blank" rel="noopener">مشاهده صفحه</a>
+                <a class="link" href="{% url 'page_list' %}">لیست صفحات</a>
+            </div>
+        </div>
+        <form class="card-inner" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="row g-3">
+                {% for field in form %}
+                    <div class="col-12{% if field.name == 'title' or field.name == 'page_image' %} col-md-6{% endif %}">
+                        <div class="form-label">{{ field.label_tag }}</div>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="mt-4 border-top pt-3">
+                <h2 class="h6">سوالات متداول</h2>
+                {{ faqs.management_form }}
+                {{ faqs.non_form_errors }}
+                <div id="nowruz-faq-forms">
+                    {% for faq in faqs %}
+                        {% include 'pages/nowruz-faq-fields.html' %}
+                    {% endfor %}
+                </div>
+                <template id="nowruz-faq-template">{% include 'pages/nowruz-faq-fields.html' with faq=faqs.empty_form %}</template>
+                <button type="button" class="btn btn-outline-primary mt-2" id="nowruz-add-faq">افزودن سوال</button>
+            </div>
+            <button type="submit" class="btn btn-primary mt-4">ذخیره صفحه</button>
+        </form>
+    </div>
+    {{ form.media }}
+    <script>
+        document.getElementById('nowruz-add-faq').addEventListener('click', function () {
+            const total = document.getElementById('id_{{ faqs.prefix }}-TOTAL_FORMS');
+            const template = document.getElementById('nowruz-faq-template');
+            const fields = document.getElementById('nowruz-faq-forms');
+            fields.insertAdjacentHTML('beforeend', template.innerHTML.replaceAll('__prefix__', total.value));
+            total.value = Number(total.value) + 1;
+            fields.lastElementChild.querySelector('input:not([type=hidden])').focus();
+        });
+    </script>
+{% endblock %}

@@ -1,12 +1,16 @@
-"""Install the Nowruz update on a GTravel site with the editable Nowruz page already installed."""
+"""Install the Nowruz update on a GTravel site with either the original or editable Nowruz page."""
 import argparse
 import ast
 from codecs import BOM_UTF8
 import json
+import subprocess
+import sys
 from datetime import datetime
 from pathlib import Path
 from shutil import copy2
 from tempfile import NamedTemporaryFile
+
+import legacy_install
 
 PACKAGE = Path(__file__).resolve().parent
 
@@ -68,14 +72,7 @@ def atomic_write(path, data):
         temporary.unlink(missing_ok=True)
 
 
-def run(root, check_only, backup_dir):
-    parts = json.loads((PACKAGE / 'parts.json').read_text(encoding='utf-8'))
-    if not (root / 'manage.py').is_file():
-        raise ValueError(f'GTravel manage.py was not found in {root}.')
-
-    def read(name):
-        return (root / name).read_text(encoding='utf-8-sig')
-
+def plan_modern(read, parts):
     for name, markers in {
         'aps/urls.py': ('all-tour/nowruz', 'norooz_tours'),
         'aps/views.py': ('NOWRUZ_PAGE_SLUG', 'nowruz_listing_page', 'static_asset_url'),
@@ -94,6 +91,25 @@ def run(root, check_only, backup_dir):
     end = '    if nowruz or destination_city or destination_country'
     updates['aps/ajax_views.py'] = span(ajax, start, end, parts['ajax'], after='def sidebar_filter(')
     updates['templates/ui/all-tour.html'] = update_template(read('templates/ui/all-tour.html'), parts)
+    return updates
+
+
+def run(root, check_only, backup_dir):
+    parts = json.loads((PACKAGE / 'parts.json').read_text(encoding='utf-8'))
+    if not (root / 'manage.py').is_file():
+        raise ValueError(f'GTravel manage.py was not found in {root}.')
+
+    def read(name):
+        return (root / name).read_text(encoding='utf-8-sig')
+
+    legacy = legacy_install.is_legacy(read('aps/urls.py'))
+    updates = legacy_install.plan(root, read, parts) if legacy else plan_modern(read, parts)
+    asset_folders = ('files', 'bootstrap-files') if legacy else ('files',)
+    if legacy:
+        source = PACKAGE / 'bootstrap-files' / 'pages' / 'migrations' / legacy_install.MIGRATION_FILE
+        target = root / 'pages' / 'migrations' / legacy_install.MIGRATION_FILE
+        if target.exists() and target.read_bytes() != source.read_bytes():
+            raise ValueError('The installed Nowruz migration differs from the packaged migration.')
 
     planned = {}
     for name, content in updates.items():
@@ -104,13 +120,20 @@ def run(root, check_only, backup_dir):
             content = content.replace('\n', '\r\n')
         prefix = BOM_UTF8 if original.startswith(BOM_UTF8) else b''
         planned[name] = prefix + content.encode('utf-8')
-    for asset in (PACKAGE / 'files').rglob('*'):
-        if asset.is_file():
-            planned[asset.relative_to(PACKAGE / 'files').as_posix()] = asset.read_bytes()
+    for folder in asset_folders:
+        base = PACKAGE / folder
+        for asset in base.rglob('*'):
+            if asset.is_file():
+                name = asset.relative_to(base).as_posix()
+                data = asset.read_bytes()
+                if asset.suffix == '.py':
+                    compile(data, name, 'exec')
+                planned[name] = data
 
     changes = {name: data for name, data in planned.items()
                if not (root / name).exists() or (root / name).read_bytes() != data}
-    print(f'Compatible GTravel installation. {len(changes)} file(s) to update.')
+    mode = 'original Nowruz route' if legacy else 'editable Nowruz route'
+    print(f'Compatible GTravel installation ({mode}). {len(changes)} file(s) to update.', flush=True)
     if check_only or not changes:
         return
 
@@ -125,9 +148,20 @@ def run(root, check_only, backup_dir):
     (backup / 'new-files.json').write_text(json.dumps(sorted(changes.keys() - existing)), encoding='utf-8')
     applied = []
     try:
+        late_files = {'aps/urls.py', 'pages/views.py'} if legacy else set()
         for name, data in changes.items():
-            atomic_write(root / name, data)
-            applied.append(name)
+            if name not in late_files:
+                atomic_write(root / name, data)
+                applied.append(name)
+        if legacy:
+            subprocess.run(
+                [sys.executable, '-B', str(PACKAGE / 'migrate_nowruz.py'), str(root)],
+                cwd=root, check=True,
+            )
+        for name, data in changes.items():
+            if name in late_files:
+                atomic_write(root / name, data)
+                applied.append(name)
     except BaseException:
         for name in reversed(applied):
             if name in existing:
@@ -146,5 +180,5 @@ if __name__ == '__main__':
     arguments = parser.parse_args()
     try:
         run(arguments.root.resolve(), arguments.check, arguments.backup_dir.resolve())
-    except (OSError, ValueError, StopIteration, SyntaxError) as error:
+    except (OSError, ValueError, StopIteration, SyntaxError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'Nowruz update stopped: {error or "expected code block was not found"}\n')

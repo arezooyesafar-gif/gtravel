@@ -1,0 +1,9 @@
+<fieldset class="border rounded p-3 mb-2">
+    {{ faq.non_field_errors }}
+    {% for field in faq.hidden_fields %}{{ field }}{% endfor %}
+    {% for field in faq.visible_fields %}
+        <div class="mb-2">
+            {{ field.label_tag }} {{ field }} {{ field.errors }}
+        </div>
+    {% endfor %}
+</fieldset>

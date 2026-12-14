@@ -24,8 +24,14 @@ try {
     try { $locked = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $locked = $true }
     if (-not $locked) { throw 'Another GTravel update is running. No files updated.' }
 
-    & $python @arguments
-    if ($LASTEXITCODE -ne 0) { throw 'The Nowruz update stopped. Read the message above.' }
+    try {
+        $ErrorActionPreference = 'Continue'
+        & $python @arguments
+        $exitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = 'Stop'
+    }
+    if ($exitCode -ne 0) { throw 'The Nowruz update stopped. Read the message above.' }
     if (-not $Check) {
         Restart-WebAppPool -Name 'new'
         Write-Host 'Open https://arezoosafar.com/all-tour/nowruz'
