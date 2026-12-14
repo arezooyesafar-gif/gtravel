@@ -47,14 +47,20 @@ def update_template(source, parts):
     source = source.replace('{% if not nowruz_page %}' + banner + '{% endif %}', banner)
     if banner not in source:
         raise ValueError('The shared travelogue banner hook was not found.')
-    original = "    {% if nowruz_page %}\n        {% if nowruz_page.content %}"
-    bottom = "    {% include 'ui/base/faq.html' %}"
-    lower = source[source.index(original):source.index(bottom, source.index(original))]
-    if "{% else %}\n    {% include 'ui/base/slagon.html' %}" in lower:
-        lower = lower.replace("    {% else %}\n    {% include 'ui/base/slagon.html' %}",
-                              "    {% endif %}\n    {% include 'ui/base/slagon.html' %}", 1)
-        lower = lower.removesuffix('    {% endif %}\n')
-    source = span(source, original, bottom, lower)
+    body = "    {% include 'ui/nowruz/body.html' %}"
+    slagon = "    {% include 'ui/base/slagon.html' %}"
+    if body not in source:
+        original = "    {% if nowruz_page %}\n        {% if nowruz_page.content %}"
+        bottom = "    {% include 'ui/base/faq.html' %}"
+        lower = source[source.index(original):source.index(bottom, source.index(original))]
+        if "{% else %}\n" + slagon in lower:
+            lower = lower.replace("{% else %}\n" + slagon,
+                                  "    {% endif %}\n" + slagon, 1)
+            lower = lower.removesuffix('    {% endif %}\n')
+        old_body_end = lower.index(slagon)
+        lower = ("    {% if nowruz_page %}\n" + body + "\n    {% else %}\n" + slagon
+                 + "\n    {% endif %}" + lower[old_body_end + len(slagon):])
+        source = span(source, original, bottom, lower)
     footer = "{% include 'ui/base/footer.html' %}"
     if footer not in source and "with nowruz_page=None" not in source:
         raise ValueError('The shared footer hook was not found.')
@@ -72,6 +78,20 @@ def atomic_write(path, data):
         temporary.unlink(missing_ok=True)
 
 
+def guard_optional_country_flag(template):
+    lines = template.splitlines(keepends=True)
+    for index, line in enumerate(lines):
+        if '{{ tours.Tcountry.Flagimg.url }}' not in line:
+            continue
+        opening = '{% if tours.Tcountry.Flagimg %}'
+        if index and lines[index - 1].strip() == opening:
+            continue
+        indent = line[:len(line) - len(line.lstrip())]
+        lines[index] = indent + opening + '\n' + '    ' + line + indent + '{% endif %}\n'
+    return ''.join(lines)
+
+
+
 def plan_modern(read, parts):
     for name, markers in {
         'aps/urls.py': ('all-tour/nowruz', 'norooz_tours'),
@@ -85,11 +105,14 @@ def plan_modern(read, parts):
     updates = {}
     updates['aps/views.py'] = replace_function(read('aps/views.py'), 'AllTourList_norooz', parts['view'],
                                                ('NOWRUZ_DESTINATION_PHOTOS', 'NOWRUZ_WIDE_PHOTOS'))
+    updates['tour/dataset.py'] = replace_function(read('tour/dataset.py'), 'get_norooz_tours', parts['tour_query'])
     updates['tour/listing.py'] = replace_function(read('tour/listing.py'), 'nowruz_listing_page', parts['listing'])
     ajax = read('aps/ajax_views.py')
     start = "    nowruz = request.GET.get('nowruz') == '1'\n"
     end = '    if nowruz or destination_city or destination_country'
     updates['aps/ajax_views.py'] = span(ajax, start, end, parts['ajax'], after='def sidebar_filter(')
+    cards = 'templates/ajax/layout/tour-list.html'
+    updates[cards] = guard_optional_country_flag(read(cards))
     updates['templates/ui/all-tour.html'] = update_template(read('templates/ui/all-tour.html'), parts)
     return updates
 

@@ -1,7 +1,6 @@
 """Nowruz listing entry points for GTravel installations with the original tour URL."""
 
 import json
-from html import unescape
 from math import ceil
 
 from django.core.paginator import Paginator
@@ -9,7 +8,6 @@ from django.db import models as M
 from django.db.models import Q
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils.html import strip_tags
 from django.views.decorators.cache import never_cache
 
 from pages.dataset import get_colm_tree_pages, get_colm_two_pages
@@ -23,9 +21,9 @@ from .nowruz_assets import NOWRUZ_DESTINATION_PHOTOS, asset_url
 
 
 def get_norooz_tours():
-    return Tour.objects.filter(PubTour=True, norooz=True).select_related(
+    return Tour.objects.filter(norooz=True).select_related(
         'Tcountry', 'Tcity', 'origin_city',
-    ).order_by('-id')
+    ).order_by('-PubTour', '-id')
 
 
 def nowruz_redirect(request):
@@ -69,11 +67,8 @@ def nowruz_landing(request):
     ).order_by('Name')
     default_banner = 'nowruz-hero/coast.webp' if orbit_preview else 'nowruz-aircraft-view.webp'
     mobile_banner = 'nowruz-hero/coast-mobile.webp' if orbit_preview else 'nowruz-aircraft-view-mobile.webp'
-    saved_body = page.content or ''
-    body_text = unescape(strip_tags(saved_body)).strip()
     context = {
         'nowruz_page': page,
-        'nowruz_body': saved_body if body_text not in {'0', '۰'} else '',
         'nowruz_orbit_preview': orbit_preview,
         'nowruz_cabin_tall': asset_url('images/nowruz-aircraft-tall.webp'),
         'nowruz_cabin_wide': asset_url('images/nowruz-aircraft-wide.webp'),

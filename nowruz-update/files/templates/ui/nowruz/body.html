@@ -1,0 +1,13 @@
+{% with plain_body=nowruz_page.content|striptags|cut:" " %}
+    {% if nowruz_page.content and plain_body != '0' and plain_body != '۰' %}
+        <div class="container">
+            <section class="slagon container" id="nowruz-listing-copy">
+                <div class="row">
+                    <div class="col-lg-12 about_detail">
+                        <div class="slagon_txt_">{{ nowruz_page.content|safe }}</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    {% endif %}
+{% endwith %}
