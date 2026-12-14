@@ -1,0 +1,330 @@
+.nowruz-page {
+    --nowruz-ink: #153449;
+    --nowruz-border: #dce8ed;
+    padding-block: 64px 28px;
+}
+
+.nowruz-countries {
+    width: 100%;
+    max-width: 430px;
+    min-width: 0;
+    color: #eaf3ff;
+}
+
+.nowruz-countries__label {
+    display: block;
+    margin-bottom: 5px;
+    color: #c8def7;
+    font: 700 13px IranSans, sans-serif;
+}
+
+.nowruz-countries__options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    max-height: 168px;
+    overflow-y: auto;
+    overscroll-behavior-block: contain;
+    padding: 5px 5px 7px;
+    scrollbar-width: thin;
+    scrollbar-color: #9ab8d5 transparent;
+}
+
+.nowruz-country {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    min-height: 49px;
+    padding: 4px 6px;
+    border: 1px solid #c1e0ff2b;
+    border-radius: 9px;
+    background: #19304a66;
+    color: inherit;
+    font: 700 12px/1.35 IranSans, sans-serif;
+    text-align: start;
+    transition: color 200ms ease, background 200ms ease;
+}
+
+.nowruz-country img,
+.nowruz-country__fallback {
+    flex: 0 0 auto;
+    width: 29px;
+    height: 29px;
+    padding: 3px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #f7fbf9;
+    box-shadow: 0 3px 10px #09232f66;
+    object-fit: contain;
+}
+
+.nowruz-country img.nowruz-country__flag {
+    padding: 0;
+    object-fit: cover;
+}
+
+.nowruz-country__fallback {
+    display: grid;
+    place-items: center;
+    color: #254967;
+    font-size: 15px;
+    text-shadow: none;
+}
+
+.nowruz-country:hover,
+.nowruz-country[aria-pressed="true"] {
+    border-color: #98bfdf;
+    background: #436a94;
+    color: #fff;
+}
+
+.nowruz-country:focus-visible {
+    outline: 2px solid #d3e8fc;
+    outline-offset: -2px;
+}
+
+.nowruz-page .nowruz-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #182b44;
+    color: #fff;
+}
+
+.nowruz-hero__window,
+.nowruz-hero__cabin {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+}
+
+.nowruz-hero__cabin {
+    z-index: 1;
+    pointer-events: none;
+}
+
+.nowruz-hero__cabin img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.nowruz-hero__layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-areas: "breadcrumb view" "copy view" "countries view";
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(12px, 1.8vw, 26px);
+    width: min(91%, 1320px);
+    margin-inline: auto;
+    min-height: clamp(550px, 74svh, 730px);
+    padding-block: clamp(18px, 4svh, 42px) clamp(19px, 5svh, 44px);
+    pointer-events: none;
+}
+
+.nowruz-hero__layout a,
+.nowruz-countries { pointer-events: auto; }
+
+.nowruz-hero__layout .tour-breadcrumb-ui {
+    grid-area: breadcrumb;
+    margin: 0;
+}
+
+.nowruz-hero__layout .tour-breadcrumb-ui,
+.nowruz-hero__layout .tour-breadcrumb-ui a,
+.nowruz-hero__layout .tour-breadcrumb-ui span { color: #d3ebef; }
+
+.nowruz-hero__copy {
+    grid-area: copy;
+    align-self: center;
+    justify-self: start;
+    max-width: 36rem;
+    min-width: 0;
+    text-shadow: 0 2px 12px #0e223bb0;
+}
+
+.nowruz-hero__copy h1 {
+    margin: 0 0 12px;
+    color: #fff;
+    font: 800 clamp(30px, 4.2vw, 64px)/1.18 IranSans, sans-serif;
+    text-wrap: balance;
+}
+
+.nowruz-hero__description {
+    max-width: 34em;
+    margin: 0 0 clamp(14px, 2vw, 24px);
+    color: #d7e8f6;
+    font: 400 clamp(14px, 1.4vw, 19px)/1.9 IranSans, sans-serif;
+}
+
+.nowruz-hero__description p { color: inherit; }
+.nowruz-hero__description > :last-child { margin-bottom: 0; }
+
+.nowruz-hero__link,
+.nowruz-hero__link:hover,
+.nowruz-hero__link:focus-visible {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 20px;
+    gap: 12px;
+    border-radius: 999px;
+    background: #dfeefa;
+    color: #1a304a;
+    text-shadow: none;
+    font: 700 14px/1.45 IranSans, sans-serif;
+    text-decoration: none;
+}
+
+.nowruz-hero__link:hover,
+.nowruz-hero__link:focus-visible { background: #fff; }
+
+.nowruz-countries {
+    grid-area: countries;
+    align-self: end;
+    justify-self: start;
+}
+
+.nowruz-slider__stage {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+    mask: url("../images/nowruz-aircraft-wide-mask.png") 0 0 / 100% 100% no-repeat;
+    mask-mode: luminance;
+    background: #386782;
+    touch-action: pan-y pinch-zoom;
+}
+
+.nowruz-slider__stage::after {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    background: linear-gradient(180deg, #254a631a, transparent 66%, #152d451c);
+    pointer-events: none;
+    content: '';
+}
+
+.nowruz-slider__image,
+.nowruz-slider__camera {
+    position: absolute;
+    inset: 0;
+}
+
+.nowruz-slider__image {
+    inset: 7% 36% 7% 0;
+    visibility: hidden;
+    overflow: hidden;
+}
+
+.nowruz-slider__image:first-child { visibility: visible; }
+.nowruz-slider__image.is-leaving { visibility: visible; z-index: 1; }
+.nowruz-slider__image.is-active { visibility: visible; z-index: 2; }
+
+.nowruz-slider__image.is-active.is-entering {
+    animation: nowruz-enter 850ms cubic-bezier(.2, .75, .28, 1) both;
+}
+
+@keyframes nowruz-enter {
+    from { opacity: 0; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.025); }
+}
+
+.nowruz-slider__camera {
+    transform: translate3d(var(--nowruz-window-x, 0px), var(--nowruz-window-y, 0px), 0)
+        scale(var(--nowruz-camera-zoom, 1));
+    transition: transform 650ms cubic-bezier(.19, .8, .26, 1);
+}
+
+.nowruz-slider__camera picture { display: block; width: 100%; height: 100%; }
+
+.nowruz-slider__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-position: center center;
+    object-fit: cover;
+}
+
+.nowruz-slider__image.is-active img {
+    animation: nowruz-window-drift 4.5s ease-out both paused;
+}
+
+.nowruz-hero[data-motion="on"] .nowruz-slider__image.is-active img {
+    animation-play-state: running;
+}
+
+@keyframes nowruz-window-drift {
+    from { transform: scale(1) translateY(0); }
+    to { transform: scale(1.05) translateY(-4px); }
+}
+
+.nowruz-slider__destination-photo {
+    opacity: 0;
+    transition: opacity 450ms ease;
+}
+
+.nowruz-slider__destination-photo.is-ready { opacity: 1; }
+
+.nowruz-page .tour_list_page {
+    margin-top: 24px;
+}
+
+.nowruz-results-heading {
+    scroll-margin-top: 90px;
+    margin-bottom: 14px;
+    color: var(--nowruz-ink);
+    font: 800 clamp(19px, 2.5vw, 26px) IranSans, sans-serif;
+}
+
+.nowruz-content,
+.nowruz-page [data-tour-filter-empty] {
+    margin-top: 16px;
+    padding: 18px;
+    border: 1px solid var(--nowruz-border);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.nowruz-page .range-input {
+    visibility: visible;
+}
+
+.nowruz-page [data-nowruz-city-country][hidden] {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    .nowruz-hero__layout {
+        grid-template-areas: "breadcrumb" "view" "copy" "countries";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(clamp(300px, 84vw, 390px), 1fr) auto auto;
+        width: 87%;
+        min-height: clamp(570px, 151vw, 660px);
+        gap: 12px;
+        padding-block: 14px 19px;
+    }
+
+    .nowruz-slider__stage { mask-image: url("../images/nowruz-aircraft-tall-mask.png"); }
+    .nowruz-slider__image { inset: 6% 14% 34%; }
+    .nowruz-hero__copy { justify-self: center; text-align: center; }
+    .nowruz-hero__copy h1 { font-size: clamp(28px, 8.5vw, 43px); margin-bottom: 8px; }
+    .nowruz-hero__description { margin-inline: auto; font-size: 13px; }
+    .nowruz-countries__label { font-size: 12px; }
+    .nowruz-countries__options { max-height: 113px; }
+    .nowruz-country { gap: 4px; min-height: 46px; font-size: 11px; }
+    .nowruz-country img,
+    .nowruz-country__fallback { width: 25px; height: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nowruz-slider__image.is-active.is-entering,
+    .nowruz-slider__image.is-active img { animation: none; }
+    .nowruz-slider__camera,
+    .nowruz-slider__destination-photo,
+    .nowruz-country { transition: none; }
+}
