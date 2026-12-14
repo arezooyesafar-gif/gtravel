@@ -1,0 +1,209 @@
+.nowruz-page .nowruz-hero--orbit {
+    --nowruz-country-rail: 0px;
+    --nowruz-orbit-photo-size: clamp(43px, 4.2vw, 62px);
+    --nowruz-orbit-selected-size: clamp(64px, 6vw, 88px);
+    background: #102731;
+}
+
+.nowruz-page .nowruz-hero--orbit:has(.nowruz-countries) {
+    --nowruz-country-rail: clamp(116px, 14vw, 196px);
+}
+
+.nowruz-hero--orbit .nowruz-slider__stage {
+    mask: none;
+    background: #102731;
+}
+
+.nowruz-hero--orbit .nowruz-slider__image {
+    inset: 0;
+    background: #102731;
+}
+
+.nowruz-hero--orbit .nowruz-slider__stage::after {
+    background: linear-gradient(90deg, transparent 32%, #0b1c2b20 52%, #0b1c2b83),
+        linear-gradient(0deg, #091b2a66, transparent 28%);
+}
+
+.nowruz-hero--orbit .nowruz-slider__camera {
+    transform: none;
+}
+
+.nowruz-hero--orbit .nowruz-slider__image--wide img {
+    object-position: 30% center;
+}
+
+.nowruz-hero--orbit[data-motion="on"] .nowruz-slider__image.is-active img,
+.nowruz-hero--orbit .nowruz-slider__image.is-active img {
+    animation: none;
+}
+
+.nowruz-hero--orbit .nowruz-slider__image.is-active.is-entering {
+    animation-name: nowruz-gallery-fade;
+}
+
+@keyframes nowruz-gallery-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.nowruz-hero--orbit .nowruz-hero__layout {
+    grid-template-areas: "countries copy";
+    grid-template-columns: var(--nowruz-country-rail) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    gap: 0;
+    width: 100%;
+    min-height: clamp(590px, 78svh, 770px);
+    padding: 0;
+}
+
+.nowruz-hero--orbit .nowruz-hero__copy {
+    justify-self: start;
+    margin-inline: clamp(20px, 5vw, 78px);
+    padding-block: 18px;
+    text-align: right;
+}
+
+.nowruz-hero--orbit .nowruz-hero__copy h1 {
+    font-size: clamp(40px, 6vw, 86px);
+    line-height: 1.18;
+}
+
+.nowruz-hero--orbit .nowruz-hero__description {
+    color: #fff;
+    max-width: 30em;
+}
+
+.nowruz-hero--orbit .nowruz-hero__link {
+    background: #ffe1a0;
+    color: #172a33;
+}
+
+.nowruz-hero--orbit .nowruz-countries {
+    display: grid;
+    align-content: center;
+    max-width: none;
+    align-self: stretch;
+    justify-self: stretch;
+    box-sizing: border-box;
+    padding-inline: 8px;
+    text-align: center;
+}
+
+.nowruz-hero--orbit .nowruz-countries__options {
+    grid-template-columns: 1fr;
+}
+
+.nowruz-hero--orbit[data-orbit-ready] .nowruz-countries__options {
+    position: relative;
+    display: block;
+    overflow: visible;
+    height: clamp(438px, 42vw, 550px);
+    touch-action: pinch-zoom;
+    max-height: none;
+    padding: 0;
+    isolation: isolate;
+}
+
+.nowruz-hero--orbit[data-orbit-ready] .nowruz-countries__options::before {
+    position: absolute;
+    inset: 14% 50%;
+    z-index: -1;
+    width: 1px;
+    background: linear-gradient(transparent, #ffedc8aa 24% 76%, transparent);
+    content: "";
+}
+
+.nowruz-hero--orbit[data-orbit-ready] .nowruz-country {
+    position: absolute;
+    top: var(--orbit-y);
+    left: 50%;
+    transition: top 440ms cubic-bezier(.2, .75, .3, 1);
+    display: grid;
+    justify-items: center;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    gap: 5px;
+    transform: translate(-50%, -50%);
+    background: none;
+    border: 0;
+    color: #fff;
+    text-align: center;
+}
+
+.nowruz-hero--orbit .nowruz-country[hidden] { display: none; }
+.nowruz-hero--orbit .nowruz-country[data-orbit-slot="-2"] { --orbit-y: 10%; }
+.nowruz-hero--orbit .nowruz-country[data-orbit-slot="-1"] { --orbit-y: 29%; }
+.nowruz-hero--orbit .nowruz-country[data-orbit-slot="0"] { --orbit-y: 50%; z-index: 1; }
+.nowruz-hero--orbit .nowruz-country[data-orbit-slot="1"] { --orbit-y: 71%; }
+.nowruz-hero--orbit .nowruz-country[data-orbit-slot="2"] { --orbit-y: 90%; }
+
+.nowruz-hero--orbit[data-orbit-ready] .nowruz-country img,
+.nowruz-hero--orbit[data-orbit-ready] .nowruz-country__fallback {
+    width: var(--nowruz-orbit-photo-size);
+    height: auto;
+    aspect-ratio: 1;
+    transition: width 440ms cubic-bezier(.2, .75, .3, 1);
+    padding: 0;
+    border: 2px solid #fff;
+    background: #d7edeb;
+    object-fit: cover;
+    box-shadow: 0 5px 16px #07182791;
+}
+
+.nowruz-hero--orbit[data-orbit-ready] .nowruz-country[data-orbit-slot="0"] img,
+.nowruz-hero--orbit[data-orbit-ready] .nowruz-country[data-orbit-slot="0"] .nowruz-country__fallback {
+    width: var(--nowruz-orbit-selected-size);
+    border-color: #ffe1a0;
+    outline: 1px solid #ffebbfaa;
+    outline-offset: 4px;
+}
+
+.nowruz-hero--orbit .nowruz-country__name {
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: #102733e8;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.nowruz-hero--orbit .nowruz-country[data-orbit-slot="0"] .nowruz-country__name {
+    background: #ffe1a0;
+    color: #172a33;
+}
+
+@media (max-width: 767px) {
+    .nowruz-page .nowruz-hero--orbit {
+        --nowruz-orbit-photo-size: 40px;
+        --nowruz-orbit-selected-size: 57px;
+    }
+
+    .nowruz-page .nowruz-hero--orbit:has(.nowruz-countries) {
+        --nowruz-country-rail: clamp(82px, 24vw, 116px);
+    }
+
+    .nowruz-hero--orbit .nowruz-hero__layout {
+        min-height: 455px;
+    }
+
+    .nowruz-hero--orbit .nowruz-hero__copy { margin-inline: 14px; }
+    .nowruz-hero--orbit .nowruz-hero__copy h1 { font-size: clamp(29px, 7.5vw, 46px); }
+    .nowruz-hero--orbit .nowruz-hero__link { padding-inline: 12px; font-size: 13px; }
+    .nowruz-hero--orbit[data-orbit-ready] .nowruz-countries__options { height: 366px; }
+    .nowruz-hero--orbit[data-orbit-ready] .nowruz-country { gap: 3px; }
+    .nowruz-hero--orbit .nowruz-country__name { padding: 2px 4px; }
+    .nowruz-hero--orbit .nowruz-slider__stage::after {
+        background: linear-gradient(90deg, #081a2926, #0a2331a1),
+            linear-gradient(0deg, #081a2973, transparent 42%);
+    }
+    .nowruz-hero--orbit .nowruz-slider__image--wide img { object-position: 42% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nowruz-hero--orbit .nowruz-slider__image.is-active.is-entering { animation: none; }
+    .nowruz-hero--orbit[data-orbit-ready] .nowruz-country,
+    .nowruz-hero--orbit[data-orbit-ready] .nowruz-country img,
+    .nowruz-hero--orbit[data-orbit-ready] .nowruz-country__fallback { transition: none; }
+}
