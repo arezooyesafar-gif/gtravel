@@ -3,6 +3,9 @@ import ast
 import re
 
 ROUTE_IMPORT = 'from .nowruz import nowruz_landing, nowruz_redirect, nowruz_results'
+ASSET_IMPORT = 'from .nowruz_assets import nowruz_asset'
+RESULTS_ROUTE = "path('all-tour/nowruz/results', nowruz_results, name='nowruz_results'),"
+ASSET_ROUTE = "path('all-tour/nowruz/assets/<path:asset>', nowruz_asset, name='nowruz_asset'),"
 LEGACY_ROUTE = re.compile(
     r"(?m)^(?P<indent>[ \t]*)path\(\s*['\"]norooz_tours['\"]\s*,\s*"
     r"\(?AllTourList_norooz\)?\s*,\s*name\s*=\s*['\"]norooz_tours['\"]\s*\),[ \t]*$"
@@ -48,13 +51,29 @@ def edit_pages_views(source, editor):
             + editor.rstrip() + '\n')
 
 
+def add_asset_route(urls):
+    if urls.count(RESULTS_ROUTE) != 1 or urls.count(ROUTE_IMPORT) != 1:
+        raise ValueError('The installed Nowruz routes were not recognized.')
+    if ASSET_IMPORT in urls and ASSET_ROUTE in urls:
+        return urls
+    if ASSET_IMPORT in urls or ASSET_ROUTE in urls:
+        raise ValueError('A partial Nowruz asset route is already installed.')
+    route = re.search(r'(?m)^([ \t]*)' + re.escape(RESULTS_ROUTE) + r'[ \t]*$', urls)
+    if not route:
+        raise ValueError('The Nowruz results route was not recognized.')
+    return (urls[:route.end()] + '\n' + route[1] + ASSET_ROUTE + urls[route.end():]).replace(
+        ROUTE_IMPORT, ROUTE_IMPORT + '\n' + ASSET_IMPORT,
+    )
+
+
+
 def plan(root, read, parts):
     urls = read('aps/urls.py')
     migration_dir = root / 'pages' / 'migrations'
     if ROUTE_IMPORT in urls:
         if not (migration_dir / MIGRATION_FILE).is_file():
             raise ValueError('The installed legacy Nowruz migration file was not found.')
-        return {}
+        return {'aps/urls.py': add_asset_route(urls)}
     if len(list(LEGACY_ROUTE.finditer(urls))) != 1 or urls.count('from .views import *') != 1:
         raise ValueError('aps/urls.py does not contain a supported Nowruz route.')
     if not (migration_dir / '0001_initial.py').is_file():
@@ -69,7 +88,7 @@ def plan(root, read, parts):
         return '\n'.join(indent + line for line in (
             "path('all-tour/nowruz', nowruz_landing, name='norooz_tours'),",
             "path('norooz_tours', nowruz_redirect, name='legacy_norooz_tours'),",
-            "path('all-tour/nowruz/results', nowruz_results, name='nowruz_results'),",
+            RESULTS_ROUTE,
         ))
 
     urls = LEGACY_ROUTE.sub(routes, urls).replace('from .views import *', f'from .views import *\n{ROUTE_IMPORT}')
@@ -78,7 +97,7 @@ def plan(root, read, parts):
     if 'class PageFAQ' in models or 'class NowruzPageForm' in forms:
         raise ValueError('Partial editable Nowruz page code already exists. Review the existing installation.')
     return {
-        'aps/urls.py': urls,
+        'aps/urls.py': add_asset_route(urls),
         'pages/models.py': models.rstrip() + "\n\n\nNOWRUZ_PAGE_SLUG = 'nowruz'\n\n\n"
                            + parts['page_faq_model'].rstrip() + '\n',
         'pages/forms.py': 'from .models import PageFAQ\n' + forms.rstrip() + '\n\n\n'

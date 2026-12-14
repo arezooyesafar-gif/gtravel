@@ -102,7 +102,12 @@ def run(root, check_only, backup_dir):
     def read(name):
         return (root / name).read_text(encoding='utf-8-sig')
 
-    legacy = legacy_install.is_legacy(read('aps/urls.py'))
+    urls = read('aps/urls.py')
+    repair_only = (PACKAGE / 'repair-only').exists()
+    if repair_only and legacy_install.ROUTE_IMPORT not in urls:
+        raise ValueError('Install the original Nowruz package before applying this repair.')
+
+    legacy = legacy_install.is_legacy(urls)
     updates = legacy_install.plan(root, read, parts) if legacy else plan_modern(read, parts)
     asset_folders = ('files', 'bootstrap-files') if legacy else ('files',)
     if legacy:
@@ -130,6 +135,13 @@ def run(root, check_only, backup_dir):
                     compile(data, name, 'exec')
                 planned[name] = data
 
+    if repair_only:
+        asset_dir = root / 'staticfiles' / 'assets'
+        required = (PACKAGE / 'required-assets.txt').read_text(encoding='utf-8').splitlines()
+        for name in required:
+            if not (asset_dir / name).is_file():
+                raise ValueError(f'Missing Nowruz asset: {name}. Use the complete Nowruz package.')
+
     changes = {name: data for name, data in planned.items()
                if not (root / name).exists() or (root / name).read_bytes() != data}
     mode = 'original Nowruz route' if legacy else 'editable Nowruz route'
@@ -153,7 +165,7 @@ def run(root, check_only, backup_dir):
             if name not in late_files:
                 atomic_write(root / name, data)
                 applied.append(name)
-        if legacy:
+        if legacy and 'pages/models.py' in changes:
             subprocess.run(
                 [sys.executable, '-B', str(PACKAGE / 'migrate_nowruz.py'), str(root)],
                 cwd=root, check=True,

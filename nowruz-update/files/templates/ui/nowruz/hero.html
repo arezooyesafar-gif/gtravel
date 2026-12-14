@@ -25,8 +25,10 @@
             <figcaption class="visually-hidden" data-nowruz-view-label>همه مقصدها</figcaption>
         </figure>
         {% if not nowruz_orbit_preview %}<picture class="nowruz-hero__cabin" aria-hidden="true">
-            <source media="(max-width: 767px)" srcset="{% static 'assets/images/nowruz-aircraft-tall.webp' %}">
-            <img src="{% static 'assets/images/nowruz-aircraft-wide.webp' %}?v=2" alt="" width="1450" height="604" fetchpriority="high" decoding="async">
+            {% static 'assets/images/nowruz-aircraft-tall.webp' as cabin_tall_static %}
+            {% static 'assets/images/nowruz-aircraft-wide.webp' as cabin_wide_static %}
+            <source media="(max-width: 767px)" srcset="{{ nowruz_cabin_tall|default:cabin_tall_static }}">
+            <img src="{{ nowruz_cabin_wide|default:cabin_wide_static }}?v=2" alt="" width="1450" height="604" fetchpriority="high" decoding="async">
         </picture>{% endif %}
         <div class="nowruz-hero__layout">
             {% if not nowruz_orbit_preview %}<nav class="tour-breadcrumb-ui" aria-label="مسیر صفحه">

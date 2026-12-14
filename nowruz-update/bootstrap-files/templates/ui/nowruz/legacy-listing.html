@@ -10,440 +10,23 @@
     <meta charset="UTF-8">
     {% if not nowruz_page %}<link href="{% static 'assets/css/city-country-media.css' %}" rel="stylesheet">{% endif %}
 
-    {% if nowruz_page %}
+
         {% url 'norooz_tours' as nowruz_url %}
         {% include 'ui/nowruz/meta.html' %}
         <link rel="preload" as="image" href="{{ nowruz_banner_window }}" media="(max-width: 767px)" fetchpriority="high">
         <link rel="preload" as="image" href="{{ nowruz_banner }}" media="(min-width: 768px)" fetchpriority="high">
-        <link rel="stylesheet" href="{% static 'assets/css/nowruz-listing.css' %}?v=20261213-aircraft-v2">
-        <script src="{% static 'assets/js/nowruz-listing.js' %}?v=20261213-gallery-v4" defer></script>
+        <link rel="stylesheet" href="{% url 'nowruz_asset' asset='css/nowruz-listing.css' %}?v=20261213-aircraft-v2">
+        <script src="{% url 'nowruz_asset' asset='js/nowruz-listing.js' %}?v=20261213-gallery-v4" defer></script>
         {% if nowruz_orbit_preview %}
-            <link rel="stylesheet" href="{% static 'assets/css/nowruz-orbit.css' %}?v=6">
-            <script src="{% static 'assets/js/nowruz-orbit.js' %}?v=5" defer></script>
+            <link rel="stylesheet" href="{% url 'nowruz_asset' asset='css/nowruz-orbit.css' %}?v=6">
+            <script src="{% url 'nowruz_asset' asset='js/nowruz-orbit.js' %}?v=5" defer></script>
         {% endif %}
-    {% else %}
-    {% if city %}
-        <meta name="description" content="{{ city.tourmd }}">
-        <link rel="canonical" href="https://arezoosafar.com{% url 'city-tours' city.slug city.id  %}"/>
-    {% elif country %}
-        <meta name="description" content="{{ country.tourmd }}">
-        <link rel="canonical" href="https://arezoosafar.com{% url 'all-tour-country' country.slug country.id  %}"/>
-    {% elif category %}
-        <meta name="description" content="{{ category.meta_description }}">
-        <link rel="canonical" href="https://arezoosafar.com{% url 'tour-category-detail' category.slug %}"/>
-    {% else %}
-        <meta name="description"
-              content=" رزرو تور اقساطی بدون ضامن | آرزوی سفر پارسیان ارائه دهنده تورهای قسطی با پایین ترین کارمزد– مشاوره و رزرو تور قسطی تماس با 02145128">
-        <link rel="canonical" href="https://arezoosafar.com/all-tour"/>
-    {% endif %}
-    {% if city %}
-        <meta property="og:type" content="website">
-        <meta property="og:locale" content="fa_IR">
-        <meta property="og:site_name" content="آرزوی سفر">
-        <meta property="og:title" content="{% if city.tltitle %}{{ city.tltitle }}{% else %}تور {{ city.Name }}{% endif %}">
-        <meta property="og:description" content="{{ city.tourmd }}">
-        <meta property="og:url" content="https://arezoosafar.com{% url 'city-tours' city.slug city.id %}">
-    {% if city.cityImg %}
-        <meta property="og:image" content="https://arezoosafar.com{{ city.cityImg.url }}">
-        <meta property="og:image:secure_url" content="https://arezoosafar.com{{ city.cityImg.url }}">
-    {% endif %}
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="{% if city.tltitle %}{{ city.tltitle }}{% else %}تور {{ city.Name }}{% endif %}">
-        <meta name="twitter:description" content="{{ city.tourmd }}">
-    {% if city.cityImg %}
-        <meta name="twitter:image" content="https://arezoosafar.com{{ city.cityImg.url }}">
-    {% endif %}
-    {% elif country %}
-        <meta property="og:type" content="website">
-        <meta property="og:locale" content="fa_IR">
-        <meta property="og:site_name" content="آرزوی سفر">
-        <meta property="og:title" content="{% if country.tltitle %}{{ country.tltitle }}{% else %}تور {{ country.TitleC }}{% endif %}">
-        <meta property="og:description" content="{{ country.tourmd }}">
-        <meta property="og:url" content="https://arezoosafar.com{% url 'all-tour-country' country.slug country.id %}">
-    {% if country.country_iamge %}
-        <meta property="og:image" content="https://arezoosafar.com{{ country.country_iamge.url }}">
-        <meta property="og:image:secure_url" content="https://arezoosafar.com{{ country.country_iamge.url }}">
-    {% endif %}
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="{% if country.tltitle %}{{ country.tltitle }}{% else %}تور {{ country.TitleC }}{% endif %}">
-        <meta name="twitter:description" content="{{ country.tourmd }}">
-    {% if country.country_iamge %}
-        <meta name="twitter:image" content="https://arezoosafar.com{{ country.country_iamge.url }}">
-    {% endif %}
-    {% elif category %}
-        <meta property="og:type" content="website">
-        <meta property="og:locale" content="fa_IR">
-        <meta property="og:site_name" content="آرزوی سفر">
-        <meta property="og:title" content="{{ category.meta_title }}">
-        <meta property="og:description" content="{{ category.meta_description }}">
-        <meta property="og:url" content="https://arezoosafar.com{% url 'tour-category-detail' category.slug %}">
-        <meta property="og:image" content="https://arezoosafar.com/static/asset/images/logo-horzental.png">
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="{{ category.meta_title }}">
-        <meta name="twitter:description" content="{{ category.meta_description }}">
-        <meta name="twitter:image" content="https://arezoosafar.com/static/asset/images/logo-horzental.png">
-    {% else %}
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="fa_IR">
-    <meta property="og:site_name" content="آرزوی سفر">
-    <meta property="og:title" content="تور اقساطی بدون ضامن | خرید تور قسطی 12 ماهه">
-    <meta property="og:description" content="رزرو تور اقساطی بدون ضامن | آرزوی سفر پارسیان ارائه دهنده تورهای قسطی با پایین ترین کارمزد">
-    <meta property="og:url" content="https://arezoosafar.com/all-tour">
-    <meta property="og:image" content="https://arezoosafar.com/static/asset/images/logo-horzental.png">
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="تور اقساطی بدون ضامن | خرید تور قسطی 12 ماهه">
-    <meta name="twitter:description" content="رزرو تور اقساطی بدون ضامن | آرزوی سفر پارسیان ارائه دهنده تورهای قسطی با پایین ترین کارمزد">
-    <meta name="twitter:image" content="https://arezoosafar.com/static/asset/images/logo-horzental.png">
-    {% endif %}
-    {% if country and country.country_iamge %}
-    <link rel="preload"
-          as="image"
-          href="{{ country.country_iamge.url }}"
-          fetchpriority="high">
-    {% elif city and city.cityImg %}
-    <link rel="preload"
-          as="image"
-          href="{{ city.cityImg.url }}"
-          fetchpriority="high">
-    {% endif %}
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "TravelAgency",
-              "@id": "https://arezoosafar.com/#organization",
-              "name": "آرزوی سفر پارسیان",
-              "alternateName": [
-                "Arezoo Safar Parsian",
-                "آژانس مسافرتی و گردشگری آرزوی سفر پارسیان"
-              ],
-              "url": "https://arezoosafar.com/",
-              "logo": {
-                "@type": "ImageObject",
-                "@id": "https://arezoosafar.com/#logo",
-                "url": "https://arezoosafar.com/static/asset/images/logo-horzental.png",
-                "contentUrl": "https://arezoosafar.com/static/asset/images/logo-horzental.png",
-                "caption": "لوگو آرزوی سفر پارسیان"
-              },
-              "image": {
-                "@id": "https://arezoosafar.com/#logo"
-              },
-              "telephone": "+982145128000",
-              "contactPoint": [
-                {
-                  "@type": "ContactPoint",
-                  "telephone": "+982145128000",
-                  "contactType": "customer service",
-                  "areaServed": "IR",
-                  "availableLanguage": ["fa"]
-                },
-                {
-                  "@type": "ContactPoint",
-                  "telephone": "+982145128000",
-                  "contactType": "sales",
-                  "areaServed": "IR",
-                  "availableLanguage": ["fa"]
-                }
-              ],
-              "sameAs": [
-                "https://www.instagram.com/arezooyesafarparsian/"
-              ]
-            },
-            {
-              "@type": "WebSite",
-              "@id": "https://arezoosafar.com/#website",
-              "url": "https://arezoosafar.com/",
-              "name": "آرزوی سفر پارسیان",
-              "description": "شرکت آرزوی سفر پارسیان برگزارکننده تورهای خارجی به صورت نقد و اقساط، مجری تور روسیه و کارگزار تورهای خارجی",
-              "publisher": {
-                "@id": "https://arezoosafar.com/#organization"
-              },
-              "inLanguage": "fa-IR"
-            },
-            {
-              "@type": "CollectionPage",
-              "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#webpage",
-              "url": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}",
-              "name": "{% if city %}تور {{ city.Name|escapejs }}{% elif country %}تور {{ country.TitleC|escapejs }}{% elif category %}{{ category.name|escapejs }}{% else %}تور اقساطی{% endif %}",
-              "headline": "{% if city and city.tltitle %}{{ city.tltitle|escapejs }}{% elif country and country.tltitle %}{{ country.tltitle|escapejs }}{% elif category and category.meta_title %}{{ category.meta_title|escapejs }}{% else %}تور اقساطی بدون ضامن | خرید تور قسطی 12 ماهه{% endif %}",
-              "description": "{% if city %}{{ city.tourmd|escapejs }}{% elif country %}{{ country.tourmd|escapejs }}{% elif category %}{{ category.meta_description|escapejs }}{% else %}رزرو تور اقساطی بدون ضامن | آرزوی سفر پارسیان ارائه دهنده تورهای قسطی با پایین ترین کارمزد{% endif %}",
-              "inLanguage": "fa-IR",
-              "isPartOf": {
-                "@id": "https://arezoosafar.com/#website"
-              },
-              "publisher": {
-                "@id": "https://arezoosafar.com/#organization"
-              },
-              "primaryImageOfPage": {
-                "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#primaryimage"
-              },
-              "image": {
-                "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#primaryimage"
-              },
-              "thumbnailUrl": "{% if city and city.cityImg %}https://arezoosafar.com{{ city.cityImg.url }}{% elif country and country.country_iamge %}https://arezoosafar.com{{ country.country_iamge.url }}{% else %}https://arezoosafar.com/static/asset/css/images/world-map.png{% endif %}",
-              "breadcrumb": {
-                "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#breadcrumb"
-              },
-              "about": [
-                {% if city %}
-                {
-                  "@type": "City",
-                  "name": "{{ city.Name|escapejs }}"
-                },
-                {
-                  "@type": "TouristDestination",
-                  "name": "{{ city.Name|escapejs }}"
-                }
-                {% elif country %}
-                {
-                  "@type": "Country",
-                  "name": "{{ country.TitleC|escapejs }}"
-                },
-                {
-                  "@type": "TouristDestination",
-                  "name": "{{ country.TitleC|escapejs }}"
-                }
-                {% elif category %}
-                {
-                  "@type": "Thing",
-                  "name": "{{ category.name|escapejs }}"
-                }
-                {% else %}
-                {
-                  "@type": "Thing",
-                  "name": "تور اقساطی"
-                }
-                {% endif %}
-              ],
-              "mainEntity": [
-                {% if pubTours and tours_list %}
-                {
-                  "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#tour-list"
-                }{% if all_faqs %},{% endif %}
-                {% endif %}
-                {% if all_faqs %}
-                {
-                  "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#faq"
-                }
-                {% endif %}
-              ]
-            },
-            {
-              "@type": "ImageObject",
-              "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#primaryimage",
-              "inLanguage": "fa-IR",
-              "url": "{% if city and city.cityImg %}https://arezoosafar.com{{ city.cityImg.url }}{% elif country and country.country_iamge %}https://arezoosafar.com{{ country.country_iamge.url }}{% else %}https://arezoosafar.com/static/asset/css/images/world-map.png{% endif %}",
-              "contentUrl": "{% if city and city.cityImg %}https://arezoosafar.com{{ city.cityImg.url }}{% elif country and country.country_iamge %}https://arezoosafar.com{{ country.country_iamge.url }}{% else %}https://arezoosafar.com/static/asset/css/images/world-map.png{% endif %}",
-              "width": {% if city and city.cityImg %}1211{% else %}387{% endif %},
-              "height": {% if city and city.cityImg %}400{% else %}192{% endif %},
-              "caption": "{% if city %}تور {{ city.Name|escapejs }}{% elif country %}تور {{ country.TitleC|escapejs }}{% elif category %}{{ category.name|escapejs }}{% else %}تور اقساطی{% endif %}"
-            },
-            {
-              "@type": "BreadcrumbList",
-              "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#breadcrumb",
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "صفحه اصلی",
-                  "item": "https://arezoosafar.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": "تمام تورها",
-                  "item": "https://arezoosafar.com/all-tour"
-                }
-                {% if city %}
-                {% if city.CountryName.public_tour_page %}
-                ,
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": "تور {{ city.CountryName.TitleC|escapejs }}",
-                  "item": "https://arezoosafar.com{% url 'all-tour-country' city.CountryName.slug city.CountryName.id %}"
-                }
-                {% endif %}
-                ,
-                {
-                  "@type": "ListItem",
-                  "position": {% if city.CountryName.public_tour_page %}4{% else %}3{% endif %},
-                  "name": "تور {{ city.Name|escapejs }}",
-                  "item": "https://arezoosafar.com{% url 'city-tours' city.slug city.id %}"
-                }
-                {% elif country %}
-                ,
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": "تور {{ country.TitleC|escapejs }}",
-                  "item": "https://arezoosafar.com{% url 'all-tour-country' country.slug country.id %}"
-                }
-                {% elif category %}
-                    {% if category_country.public_tour_page %}
-                    ,
-                    {
-                        "@type": "ListItem",
-                        "position": 3,
-                        "name": "تور {{ category_country.TitleC|escapejs }}",
-                        "item": "https://arezoosafar.com{% url 'all-tour-country' category_country.slug category_country.id %}"
-                    }
-                    {% endif %}
-                    {% if category_city.public_tour_page %}
-                    ,
-                    {
-                        "@type": "ListItem",
-                        "position": {% if category_country.public_tour_page %}4{% else %}3{% endif %},
-                        "name": "تور {{ category_city.Name|escapejs }}",
-                        "item": "https://arezoosafar.com{% url 'city-tours' category_city.slug category_city.id %}"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": {% if category_country.public_tour_page %}5{% else %}4{% endif %},
-                        "name": "{{ category.name|escapejs }}",
-                        "item": "https://arezoosafar.com{% url 'tour-category-detail' category.slug %}"
-                    }
-                    {% else %}
-                    ,
-                    {
-                        "@type": "ListItem",
-                        "position": {% if category_country.public_tour_page %}4{% else %}3{% endif %},
-                        "name": "{{ category.name|escapejs }}",
-                        "item": "https://arezoosafar.com{% url 'tour-category-detail' category.slug %}"
-                    }
-                    {% endif %}
-                {% endif %}
-              ]
-            }
-            {% if all_faqs %}
-            ,
-            {
-              "@type": "FAQPage",
-              "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#faq",
-              "url": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#faq",
-              "name": "سوالات متداول {% if city %}تور {{ city.Name|escapejs }}{% elif country %}تور {{ country.TitleC|escapejs }}{% elif category %}{{ category.name|escapejs }}{% else %}تور اقساطی{% endif %}",
-              "inLanguage": "fa-IR",
-              "isPartOf": {
-                "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#webpage"
-              },
-              "mainEntity": [
-                {% for q in all_faqs %}
-                {
-                  "@type": "Question",
-                  "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#faq-question-{{ forloop.counter }}",
-                  "position": {{ forloop.counter }},
-                  {% if q.question %}
-                  "name": "{{ q.question|striptags|escapejs }}",
-                  {% else %}
-                  "name": "{{ q.Question|striptags|escapejs }}",
-                  {% endif %}
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    {% if q.answer %}
-                    "text": "{{ q.answer|striptags|escapejs }}",
-                    {% else %}
-                    "text": "{{ q.Answer|striptags|escapejs }}",
-                    {% endif %}
-                    "inLanguage": "fa-IR"
-                  },
-                  "inLanguage": "fa-IR"
-                }{% if not forloop.last %},{% endif %}
-                {% endfor %}
-              ]
-            }
-            {% endif %}
-            {% if pubTours and tours_list %}
-            ,
-            {
-              "@type": "ItemList",
-              "@id": "https://arezoosafar.com{% if city %}{% url 'city-tours' city.slug city.id %}{% elif country %}{% url 'all-tour-country' country.slug country.id %}{% elif category %}{% url 'tour-category-detail' category.slug %}{% else %}/all-tour{% endif %}#tour-list",
-              "name": "{% if city %}لیست تورهای {{ city.Name|escapejs }}{% elif country %}لیست تورهای {{ country.TitleC|escapejs }}{% elif category %}لیست {{ category.name|escapejs }}{% else %}لیست تورهای اقساطی{% endif %}",
-              "description": "{% if city %}لیست تورهای {{ city.Name|escapejs }} در آرزوی سفر پارسیان.{% elif country %}لیست تورهای {{ country.TitleC|escapejs }} در آرزوی سفر پارسیان.{% elif category %}لیست تورهای مربوط به {{ category.name|escapejs }} در آرزوی سفر پارسیان.{% else %}لیست آخرین تورهای اقساطی و خارجی آرزوی سفر پارسیان.{% endif %}",
-              "itemListOrder": "https://schema.org/ItemListOrderAscending",
-              "numberOfItems": {{ tours_list|length }},
-              "itemListElement": [
-                {% for tours, packages, cities, dates in pubTours %}
-                {% with listing=tours.listing %}
-                {% url 'tour-detail' tours.id tours.Slug as detail_url %}
-                {
-                  "@type": "ListItem",
-                  "position": {{ forloop.counter }},
-                  "url": "https://arezoosafar.com{{ detail_url }}{% if listing.plan_id %}?dp={{ listing.plan_id|unlocalize }}{% endif %}",
-                  "item": {
-                    "@type": "TouristTrip",
-                    "@id": "https://arezoosafar.com{% url 'tour-detail' tours.id tours.Slug %}#trip",
-                    "name": "{{ tours.Title|escapejs }}",
-                    "url": "https://arezoosafar.com{{ detail_url }}{% if listing.plan_id %}?dp={{ listing.plan_id|unlocalize }}{% endif %}",
-                    "image": "{% if tours.TourImage %}https://arezoosafar.com{{ tours.TourImage.url }}{% else %}https://arezoosafar.com/static/asset/css/images/No_Image_Available.jpg{% endif %}",
-                    {% if listing %}
-                    "description": "{{ tours.Title|escapejs }}؛ {{ tours.NightCount|escapejs }} شب و {{ tours.DayCount|escapejs }} روز{% if listing.departure %}؛ تاریخ شروع {{ listing.departure|to_jalali:'%Y/%m/%d' }}{% endif %}.",
-                    {% if listing.price.schema_price %}
-                    "offers": {
-                      "@type": "Offer",
-                      "price": "{{ listing.price.schema_price|unlocalize }}",
-                      "priceCurrency": "{{ listing.price.schema_currency }}",
-                      "availability": "https://schema.org/InStock",
-                      "url": "https://arezoosafar.com{{ detail_url }}{% if listing.plan_id %}?dp={{ listing.plan_id|unlocalize }}{% endif %}",
-                      "seller": {
-                        "@id": "https://arezoosafar.com/#organization"
-                      }
-                    },
-                    {% endif %}
-                    {% else %}
-                    "description": "{{ tours.Title|escapejs }}؛ {{ tours.NightCount }} شب و {{ tours.DayCount }} روز؛ تاریخ شروع {{ tours.StartDate|to_jalali:'%Y/%m/%d' }}{% if packages.0.DoubleBedPrice %}؛ شروع قیمت از {{ packages.0.DoubleBedPrice|intcomma }} {{ packages.0.Pcry|escapejs }}{% endif %}{% if packages.0.DollerPrice and not packages.0.DoubleBedPrice_doller %} + {{ packages.0.DollerPrice|intcomma }} {% if packages.0.fr_Pcry %}{{ packages.0.fr_Pcry|escapejs }}{% else %}دلار{% endif %}{% endif %}{% if not packages.0.DollerPrice and packages.0.DoubleBedPrice_doller %} + {{ packages.0.DoubleBedPrice_doller|intcomma }} {% if packages.0.fr_Pcry %}{{ packages.0.fr_Pcry|escapejs }}{% else %}دلار{% endif %}{% endif %}{% if packages.0.DollerPrice and packages.0.DoubleBedPrice_doller %} + {{ packages.0.DoubleBedPrice_doller|intcomma }} {% if packages.0.fr_Pcry %}{{ packages.0.fr_Pcry|escapejs }}{% else %}دلار{% endif %}{% endif %}.",
-{% if packages.0.DoubleBedPrice %}
-                    {% comment %}
-                        واحد پول هر پکیج می‌تواند تومان، دلار یا یورو باشد (Package.Pcry).
-                        اگر برای همه IRR بگذاریم، توری که ۱۱۹۰ دلار است به گوگل
-                        ۱۱۹۰ ریال معرفی می‌شود.
-                    {% endcomment %}
-                    "offers": {
-                      "@type": "Offer",
-                      "price": "{{ packages.0.DoubleBedPrice }}",
-                      "priceCurrency": "{% if 'دلار' in packages.0.Pcry.Title %}USD{% elif 'یورو' in packages.0.Pcry.Title %}EUR{% else %}IRR{% endif %}",
-                      "availability": "https://schema.org/InStock",
-                      "url": "https://arezoosafar.com{{ detail_url }}{% if listing.plan_id %}?dp={{ listing.plan_id|unlocalize }}{% endif %}",
-                      "seller": {
-                        "@id": "https://arezoosafar.com/#organization"
-                      }
-                    },
-{% endif %}
-                    {% endif %}
-                    "provider": {
-                      "@id": "https://arezoosafar.com/#organization"
-                    },
-                    "touristType": "گردشگران ایرانی",
-                    "itinerary": {
-                      "@type": "ItemList",
-                      "itemListElement": [
-                        {
-                          "@type": "ListItem",
-                          "position": 1,
-                          "item": {
-                            "@type": "City",
-                            "name": "{% if tours.Tcity %}{{ tours.Tcity.Name|escapejs }}{% elif city %}{{ city.Name|escapejs }}{% else %}{{ tours.Tcountry.TitleC|escapejs }}{% endif %}"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }{% endwith %}{% if not forloop.last %},{% endif %}
-                {% endfor %}
-              ]
-            }
-            {% endif %}
-          ]
-        }
-    </script>
-
-    {% endif %}
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% include 'ui/base/head.html' with skip_base_meta=1 skip_material_icons=1 skip_fontawesome=1 delay_third_party=1 defer_jquery=1 yekan_desktop_preload=1 skip_slider=nowruz_page %}
     {% if not nowruz_page and not country and not city %}<link rel="preload" as="image" href="/static/asset/css/images/world-map.webp" fetchpriority="high" media="(min-width: 992px)">{% endif %}
-    <link href="{% static 'assets/css/nowruz-legacy-cards.css' %}?v=19" rel="stylesheet">
+    <link href="{% url 'nowruz_asset' asset='css/nowruz-legacy-cards.css' %}?v=19" rel="stylesheet">
     <link rel="preload" as="style" href="{% static 'assets/css/tour-price-tooltip.css' %}" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{% static 'assets/css/tour-price-tooltip.css' %}"></noscript>
     <style id="tour-sort-mobile-labels">
@@ -607,17 +190,7 @@
         <link href="{% static 'assets/css/destination-departures.css' %}?v=7" rel="stylesheet">
         <script src="{% static 'asset/js/destination-departures.js' %}?v=2" defer></script>
     {% endif %}
-    {% if not nowruz_page %}
-    {% if city.tltitle %}
-        <title> {{ city.tltitle }} </title>
-    {% elif country.tltitle %}
-        <title> {{ country.tltitle }} </title>
-    {% elif category.meta_title %}
-        <title> {{ category.meta_title }} </title>
-    {% else %}
-        <title> تور اقساطی بدون ضامن | خرید تور قسطی12 ماهه✈️ ! </title>
-    {% endif %}
-    {% endif %}
+
     <noscript><style>.owl-dest-city,.owl-dest{display:flex !important;flex-wrap:nowrap;overflow-x:auto;gap:12px;padding:10px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}.owl-dest-city::-webkit-scrollbar,.owl-dest::-webkit-scrollbar{display:none}.owl-dest-city>div,.owl-dest>div{flex:0 0 144px;width:90px;overflow:hidden;text-align:center}.owl-dest>div img{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto}</style></noscript>
 
 </head>
@@ -636,111 +209,9 @@
 {% endif %}
 <div class="warp{% if nowruz_page %} nowruz-page{% endif %}{% if departure_options or selected_departure %} has-departure-picker{% endif %}">
     {% csrf_token %}
-    {% if nowruz_page %}
-        {% include 'ui/nowruz/hero.html' %}
-    {% elif cities or countries or country %}
-        <section class="destinaton_selector">
-            <div class="container">
-                {% if not category %}
-                    <div class="row country_box">
-                        <div class="col-sm-12 col-lg-4">
-                            {% if country %}
-                                {% if country.country_iamge %}
-                                    <img class="country_main_image" src="{{ country.country_iamge.url }}" alt="تورهای {{ country.TitleC }}" fetchpriority="high" loading="eager" decoding="async" width="387" height="192">
-                                {% endif %}
-                            {% else %}
-                                <img class="country_main_image d-sm-none d-lg-block" src="/static/asset/css/images/world-map.webp" alt="نقشه مقاصد تور آرزوی سفر" width="524" height="261" fetchpriority="high" decoding="async">
-                            {% endif %}
-                        </div>
-                        <div class="col-sm-12 col-lg-8">
-                            {% if not cities and not country %}
-                                <h1 class="blog_sec_title">تور اقساطی</h1>
-                            {% else %}
-                                <h1 class="blog_sec_title"> تور
-                                    {{ country.TitleC }}
-                                    </h1>
-                            {% endif %}
-                            {% if not cities and not country %}
-                                <p class="spacial_tour_subtitle_">
-                                    کشور و شهر مورد نظرت رو انتخاب کن و تورهاش رو ببین
-                                </p>
-                            {% else %}
-                                {% comment %} <p class="spacial_tour_subtitle_">
-                                    کدوم شهر از
-                                    {{ country.TitleC }}
-                                    میخوای بری ؟
-                                </p> {% endcomment %}
-                                <nav class="tour-breadcrumb-ui" aria-label="breadcrumb">
-                                    <a href="/" class="breadcrumb-home-link">
-                                        <img src="https://arezoosafar.com/media/favicon-60x60.png" width="20" height="20" alt="" loading="lazy">
-                                        <span>آرزوی سفر</span>
-                                    </a>
-                                    <span class="breadcrumb-separator">&gt;</span>
-                                    <a href="/all-tour">تور</a>
-                                    <span class="breadcrumb-separator">&gt;</span>
-                                    <span>تور {{ country.TitleC }}</span>
-                                </nav>
 
-                            {% endif %}
-                            <div class="row">
-                                {% if cities %}
-                                    <div class="owl-dest-city owl-carousel owl-theme">
-                                    {% for country_cities, country_cities_tours in cities %}
-                                        {% if country_cities.CountryName == country %}
-                                        <div class=" text-center">
-                                            <a href="{% url 'city-tours' country_cities.slug country_cities.id %}">
-                                                <div class="pdest_image">
-                                                    {% if country_cities.cityIcon %}
-                                                    <img src="{{ country_cities.cityIcon.url }}" alt="تور {{ country_cities.Name }}" width="84" height="84" loading="lazy" style="width:84px !important;height:84px !important;max-width:84px !important;display:block;margin-left:auto;margin-right:auto;">
-                                                    {% endif %}
-                                                </div>
-                                                <div class="pdest_name">
-                                                    <p>تور
-                                                        {{ country_cities.Name }}
-                                                    </p>
-                                                </div>
-                                            </a>
-                                        </div>
-                                        {% endif %}
-                                    {% endfor %}
-                                    </div>
-                                {% endif %}
-                                {% if not cities and not country %}
-                                    {% if not city %}
-                                        <div class="owl-dest owl-carousel owl-theme">
-                                        {% for i in spacialDest_tour %}
-                                            {% if i.public_tour_page %}
-                                                <div class="text-center spacial-distenation">
-                                                    {% if i.country %}
-                                                        <a href="{% url 'all-tour-country' i.country.slug i.country.id %}">
-                                                    {% else %}
-                                                        <a href="{% url 'city-tours' i.city.slug i.city.id %}">{% endif %}
-                                                    <div class="pdest_image">
-                                                        <img loading="lazy" decoding="async" src="{% img_url_at i.tourpage_icon 200 %}" alt="" width="92" height="89">
-                                                    </div>
-                                                    <div class="pdest_name">
-                                                        <p>تور
-                                                            {% if i.country %}
-                                                                {{ i.country }}
-                                                            {% else %}
-                                                                {{ i.city }}
-                                                            {% endif %}
-                                                        </p>
-                                                    </div>
-                                                    </a>
-                                                </div>
-                                            {% endif %}
-                                        {% endfor %}
-                                        </div>
-                                    {% endif %}
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                {% endif %}
-            </div>
-        </section>
-    {% endif %}
+        {% include 'ui/nowruz/hero.html' %}
+
     <section>
         <div class="container">
             <div class="row">
@@ -809,7 +280,7 @@
             <div class="row">
                 <div class="col-lg-12">
 
-                    {% if nowruz_page %}
+
                         <div class="tour-title-breadcrumb-row">
                             <div class="tour-page-title-box">
                                 <h2 class="blog_sec_title tour-page-title nowruz-results-heading" id="nowruz-results">لیست تورهای نوروز</h2>
@@ -825,88 +296,7 @@
                                 <span aria-current="page">نوروز</span>
                             </nav>
                         </div>
-                    {% elif not country %}
-                    <div class="tour-title-breadcrumb-row">
 
-                        <div class="tour-page-title-box">
-                            {% if city %}
-                                <h1 class="blog_sec_title tour-page-title">تور {{ city.Name }}</h1>
-                            {% comment %} {% elif country %}
-                                 <h2 class="blog_sec_title tour-page-title">لیست آخرین تورهای {{ country.TitleC }}</h2>  {% endcomment %}
-                            {% elif category %}
-                                <h1 class="blog_sec_title tour-page-title">{{ category_title }}</h1>
-                            {% else %}
-                                <h3 class="blog_sec_title tour-page-title">لیست آخرین تورهای اقساطی</h3>
-                            {% endif %}
-                        </div>
-
-                        {% if city %}
-                            <nav class="tour-breadcrumb-ui" aria-label="breadcrumb">
-                                <a href="/" class="breadcrumb-home-link">
-                                    <img src="https://arezoosafar.com/media/favicon-60x60.png" width="20" height="20" alt="" loading="lazy">
-                                    <span>آرزوی سفر</span>
-                                </a>
-                                <span class="breadcrumb-separator">&gt;</span>
-                                <a href="/all-tour">تور</a>
-                                {% if city.CountryName.public_tour_page %}
-                                    <span class="breadcrumb-separator">&gt;</span>
-                                    <a href="{% url 'all-tour-country' city.CountryName.slug city.CountryName.id %}">تور {{ city.CountryName.TitleC }}</a>
-                                {% endif %}
-                                <span class="breadcrumb-separator">&gt;</span>
-                                <span>تور {{ city.Name }}</span>
-                            </nav>
-                        {% comment %} {% elif country %}
-                            <nav class="tour-breadcrumb-ui" aria-label="breadcrumb">
-                                <a href="/" class="breadcrumb-home-link">
-                                    <img src="https://arezoosafar.com/media/favicon-60x60.png" width="20" height="20" alt="" loading="lazy">
-                                    <span>آرزوی سفر</span>
-                                </a>
-                                <span class="breadcrumb-separator">&gt;</span>
-                                <a href="/all-tour">تور</a>
-                                <span class="breadcrumb-separator">&gt;</span>
-                                <span>تور {{ country.TitleC }}</span>
-                            </nav> {% endcomment %}
-
-                        {% elif category %}
-                            <nav class="tour-breadcrumb-ui" aria-label="breadcrumb">
-                                <a href="/" class="breadcrumb-home-link">
-                                    <img src="https://arezoosafar.com/media/favicon-60x60.png" width="20" height="20" alt="" loading="lazy">
-                                    <span>آرزوی سفر</span>
-                                </a>
-
-                                <span class="breadcrumb-separator">&gt;</span>
-
-                                <a href="/all-tour">تور</a>
-
-                                {% if category_country.public_tour_page %}
-                                    <span class="breadcrumb-separator">&gt;</span>
-                                    <a href="{% url 'all-tour-country' category_country.slug category_country.id %}">
-                                        تور {{ category_country.TitleC }}
-                                    </a>
-                                {% endif %}
-
-                                {% if category_city.public_tour_page %}
-                                    <span class="breadcrumb-separator">&gt;</span>
-                                    <a href="{% url 'city-tours' category_city.slug category_city.id %}">
-                                        تور {{ category_city.Name }}
-                                    </a>
-                                {% endif %}
-
-                                <span class="breadcrumb-separator">&gt;</span>
-                                <span>{{ category.name }}</span>
-                            </nav>
-                        {% elif not country and not city and not category %}
-                            <nav class="tour-breadcrumb-ui" aria-label="breadcrumb">
-                                <a href="/" class="breadcrumb-home-link">
-                                    <img src="https://arezoosafar.com/media/favicon-60x60.png" width="20" height="20" alt="" loading="lazy">
-                                    <span>آرزوی سفر</span>
-                                </a>
-                                <span class="breadcrumb-separator">&gt;</span>
-                                <span>تور</span>
-                            </nav>
-                        {% endif %}
-                    </div>
-                    {% endif %}
                     {% if departure_options or selected_departure %}
                         {% include 'tour/destination-departures.html' %}
                     {% endif %}
@@ -1189,18 +579,15 @@
                                 </button>
                             </div>
                             {% if nowruz_page %}<p id="nowruz-filter-status" role="status" class="mb-0"></p>{% endif %}
-                            <div id="all-tours" class="row"{% if nowruz_page %} data-nowruz-tours="1" data-nowruz-endpoint="{% url 'nowruz_results' %}"{% elif destination_listing %} data-departure="{{ selected_departure|date:'Y-m-d' }}"{% if city %} data-destination-url="{% url 'city_tours_ajax' %}" data-destination-city="{{ city.id|unlocalize }}"{% else %} data-destination-url="{% url 'country_tours_ajax' %}" data-destination-country="{{ country.id|unlocalize }}"{% endif %}{% elif all_tour_listing %} data-all-tours="1"{% endif %}>
+                            <div id="all-tours" class="row" data-nowruz-tours="1" data-nowruz-endpoint="{% url 'nowruz_results' %}">
 
-                                {% if nowruz_page or destination_listing or country and pubTours and tours_list %}
+
                                     {% include 'ui/nowruz/results.html' %}
-                                {% elif city and pubTours and tours_list %}
-                                    {% include 'ui/nowruz/results.html' %}
-                                {% elif category and pubTours and tours_list %}
-                                    {% include 'ui/nowruz/results.html' %}
-                                {% elif not country and not city and not category and pubTours and tours_list %}
-                                    {% include 'ui/nowruz/results.html' %}
-                                {% endif %}
+
                             </div>
+                            {% if nowruz_body %}
+                                <section class="nowruz-content">{{ nowruz_body|safe }}</section>
+                            {% endif %}
                             {% include 'ui/base/travelogue-banner.html' %}
                         </div>
                     </div>
@@ -1232,9 +619,6 @@
     }
     </script>
 
-    {% if nowruz_page %}
-        {% if nowruz_page.content %}<section class="container"><div class="nowruz-content">{{ nowruz_page.content|safe }}</div></section>{% endif %}
-    {% endif %}
     {% include 'ui/base/slagon.html' %}
     {% if  cities or not countries %}
         <section>
@@ -1284,7 +668,7 @@
     {% include 'ui/nowruz/faq.html' %}
     {% include 'ui/base/footer.html' with nowruz_page=None %}
     {% include 'ui/base/plugins.html' %}
-    <script src="{% static 'assets/js/nowruz-legacy-filters.js' %}?v=1" defer></script>
+    <script src="{% url 'nowruz_asset' asset='js/nowruz-legacy-filters.js' %}?v=1" defer></script>
     <script>
         var country = {% if country %}
             '{{ country.slug }}'

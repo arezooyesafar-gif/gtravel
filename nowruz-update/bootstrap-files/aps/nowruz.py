@@ -1,6 +1,7 @@
 """Nowruz listing entry points for GTravel installations with the original tour URL."""
 
 import json
+from html import unescape
 from math import ceil
 
 from django.core.paginator import Paginator
@@ -8,7 +9,8 @@ from django.db import models as M
 from django.db.models import Q
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
-from django.templatetags.static import static as static_asset_url
+from django.utils.html import strip_tags
+from django.views.decorators.cache import never_cache
 
 from pages.dataset import get_colm_tree_pages, get_colm_two_pages
 from pages.models import NOWRUZ_PAGE_SLUG, pages
@@ -17,19 +19,13 @@ from tour.dataset import get_top_pages, get_tours_country_list, tour_cities_bulk
 from tour.listing import destination_rows, prepare_destination_tours
 from tour.models import AirLineData, City, Country, Package, Tour, TourCity, related_tour_city, viewCounter
 
+from .nowruz_assets import NOWRUZ_DESTINATION_PHOTOS, asset_url
+
 
 def get_norooz_tours():
     return Tour.objects.filter(PubTour=True, norooz=True).select_related(
         'Tcountry', 'Tcity', 'origin_city',
     ).order_by('-id')
-
-
-NOWRUZ_DESTINATION_PHOTOS = frozenset({
-    'tajikistan', 'azerbaijan', 'japan', 'tunisia', 'china', 'brazil',
-    'north-cyprus', 'vietnam', 'singapore', 'maldives', 'kazakhstan', 'sri-lanka',
-    'indonasia', 'nowrouz-eid', 'qatar', 'iran', 'oman', 'africa',
-    'armania', 'malaysia', 'thailand', 'india', 'emirates', 'georgia', 'russia', 'turkey',
-})
 
 
 def nowruz_redirect(request):
@@ -40,6 +36,7 @@ def nowruz_redirect(request):
     return response
 
 
+@never_cache
 def nowruz_landing(request):
     page = get_object_or_404(pages, slug=NOWRUZ_PAGE_SLUG)
     orbit_preview = request.GET.get('view') != 'aircraft'
@@ -55,14 +52,14 @@ def nowruz_landing(request):
         slug = country.slug.lower()
         image_url = mobile_url = thumb_url = ''
         if orbit_preview and slug in NOWRUZ_DESTINATION_PHOTOS:
-            base = f'assets/images/nowruz-hero/{slug}'
-            image_url = static_asset_url(f'{base}.webp') + image_version
-            mobile_url = static_asset_url(f'{base}-mobile.webp') + image_version
-            thumb_url = static_asset_url(f'{base}-thumb.webp') + image_version
+            base = f'images/nowruz-hero/{slug}'
+            image_url = asset_url(f'{base}.webp') + image_version
+            mobile_url = asset_url(f'{base}-mobile.webp') + image_version
+            thumb_url = asset_url(f'{base}-thumb.webp') + image_version
         elif country.country_iamge:
             image_url = country.country_iamge.url
         elif slug in NOWRUZ_DESTINATION_PHOTOS:
-            image_url = static_asset_url(f'assets/images/nowruz-destinations/{slug}.webp') + '?v=2'
+            image_url = asset_url(f'images/nowruz-destinations/{slug}.webp') + '?v=2'
         gallery_countries.append((country, thumb_url))
         if image_url:
             scenes.append((country, image_url, mobile_url, thumb_url))
@@ -72,13 +69,18 @@ def nowruz_landing(request):
     ).order_by('Name')
     default_banner = 'nowruz-hero/coast.webp' if orbit_preview else 'nowruz-aircraft-view.webp'
     mobile_banner = 'nowruz-hero/coast-mobile.webp' if orbit_preview else 'nowruz-aircraft-view-mobile.webp'
+    saved_body = page.content or ''
+    body_text = unescape(strip_tags(saved_body)).strip()
     context = {
         'nowruz_page': page,
+        'nowruz_body': saved_body if body_text not in {'0', '۰'} else '',
         'nowruz_orbit_preview': orbit_preview,
+        'nowruz_cabin_tall': asset_url('images/nowruz-aircraft-tall.webp'),
+        'nowruz_cabin_wide': asset_url('images/nowruz-aircraft-wide.webp'),
         'nowruz_banner_wide': orbit_preview and not page.page_image,
-        'nowruz_banner_window': page.page_image.url if page.page_image else static_asset_url(f'assets/images/{mobile_banner}') + image_version,
+        'nowruz_banner_window': page.page_image.url if page.page_image else asset_url(f'images/{mobile_banner}') + image_version,
         'nowruz_scenes': scenes,
-        'nowruz_banner': page.page_image.url if page.page_image else static_asset_url(f'assets/images/{default_banner}') + image_version,
+        'nowruz_banner': page.page_image.url if page.page_image else asset_url(f'images/{default_banner}') + image_version,
         'nowruz_gallery_countries': gallery_countries,
         'set': index_page.objects.get(id=1),
         'reseller_menu': get_top_pages(),
@@ -97,6 +99,7 @@ def nowruz_landing(request):
                              show_all=orbit_preview and request.GET.get('show') == 'all'),
     }
     return render(request, 'ui/nowruz/legacy-listing.html', context)
+
 
 def nowruz_listing_page(tours, page_number, *, sort=None, descending=False, minimum=None, maximum=None,
                         cities_by_tour=None, show_all=False):
