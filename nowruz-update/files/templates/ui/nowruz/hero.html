@@ -55,9 +55,11 @@
                             <span class="nowruz-country__name">همه مقصدها</span>
                         </button>
                         {% endif %}
-                        {% for destination, count in countries %}
+                        {% for destination, thumb_url in nowruz_gallery_countries %}
                             <button type="button" class="nowruz-country"{% if nowruz_orbit_preview %} data-nowruz-gallery-country="{{ destination.id|unlocalize }}"{% else %} data-nowruz-country="{{ destination.id|unlocalize }}"{% endif %} aria-controls="all-tours" aria-pressed="false">
-                                {% if destination.country_icon %}
+                                {% if thumb_url %}
+                                    <span class="nowruz-country__fallback" aria-hidden="true">{{ destination.TitleC|first }}</span>
+                                {% elif destination.country_icon %}
                                     <img src="{{ destination.country_icon.url }}" alt="" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low">
                                 {% elif destination.Flagimg %}
                                     <img class="nowruz-country__flag" src="{{ destination.Flagimg.url }}" alt="" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low">
