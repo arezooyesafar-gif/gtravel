@@ -1,0 +1,47 @@
+<meta name="description" content="{{ nowruz_page.meta_desc|default:nowruz_page.title }}">
+<link rel="canonical" href="https://arezoosafar.com{{ nowruz_url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="آرزوی سفر">
+<meta property="og:title" content="{{ nowruz_page.title }}">
+<meta property="og:description" content="{{ nowruz_page.meta_desc|default:nowruz_page.title }}">
+<meta property="og:url" content="https://arezoosafar.com{{ nowruz_url }}">
+<meta property="og:image" content="https://arezoosafar.com{{ nowruz_banner }}">
+<meta name="twitter:card" content="summary_large_image">
+<title>{{ nowruz_page.title }} | آرزوی سفر</title>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "CollectionPage",
+            "@id": "https://arezoosafar.com{{ nowruz_url }}#webpage",
+            "url": "https://arezoosafar.com{{ nowruz_url }}",
+            "name": "{{ nowruz_page.title|escapejs }}",
+            "description": "{{ nowruz_page.meta_desc|default:nowruz_page.title|escapejs }}",
+            "inLanguage": "fa-IR",
+            "breadcrumb": {"@id": "https://arezoosafar.com{{ nowruz_url }}#breadcrumb"}
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://arezoosafar.com{{ nowruz_url }}#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "آرزوی سفر", "item": "https://arezoosafar.com/"},
+                {"@type": "ListItem", "position": 2, "name": "تور", "item": "https://arezoosafar.com/all-tour"},
+                {"@type": "ListItem", "position": 3, "name": "{{ nowruz_page.title|escapejs }}", "item": "https://arezoosafar.com{{ nowruz_url }}"}
+            ]
+        }
+        {% if all_faqs %},
+        {
+            "@type": "FAQPage",
+            "@id": "https://arezoosafar.com{{ nowruz_url }}#faq",
+            "mainEntity": [
+                {% for faq in all_faqs %}
+                {"@type": "Question", "name": "{{ faq.question|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ faq.answer|escapejs }}"}}{% if not forloop.last %},{% endif %}
+                {% endfor %}
+            ]
+        }
+        {% endif %}
+    ]
+}
+</script>
