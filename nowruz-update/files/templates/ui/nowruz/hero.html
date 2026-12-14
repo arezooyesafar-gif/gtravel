@@ -1,79 +1,83 @@
 {% load l10n static %}
-<section class="nowruz-intro" dir="rtl" aria-labelledby="nowruz-title">
-    <div class="nowruz-hero{% if nowruz_orbit_preview %} nowruz-hero--orbit{% endif %}" data-nowruz-slider role="region" aria-label="بنر تورهای نوروز">
-        <figure class="nowruz-hero__window">
-            <div class="nowruz-slider__stage" data-nowruz-stage>
-                <div class="nowruz-slider__image{% if nowruz_banner_wide %} nowruz-slider__image--wide{% endif %} is-active" data-nowruz-slide data-nowruz-slide-country="" aria-hidden="false">
-                    <div class="nowruz-slider__camera">
-                        <picture>
-                            <source media="(max-width: 767px)" srcset="{{ nowruz_banner_window }}" width="720" height="640">
-                            <img src="{{ nowruz_banner }}" alt="{% if nowruz_orbit_preview %}منظره سفر نوروزی{% else %}نمای سفر نوروزی از پنجره هواپیما{% endif %}" width="1280" height="720" fetchpriority="high" decoding="async">
-                        </picture>
-                    </div>
-                </div>
-                {% for destination, image_url, mobile_url, thumb_url in nowruz_scenes %}
-                    <div class="nowruz-slider__image{% if mobile_url %} nowruz-slider__image--wide{% endif %}" data-nowruz-slide data-nowruz-slide-country="{{ destination.id|unlocalize }}" aria-hidden="true">
-                        <div class="nowruz-slider__camera">
-                            <picture>
-                                {% if mobile_url %}<source media="(max-width: 767px)" data-nowruz-scene-srcset="{{ mobile_url }}">{% endif %}
-                                <img class="nowruz-slider__destination-photo" data-nowruz-scene-src="{{ image_url }}"{% if thumb_url %} data-nowruz-thumb-src="{{ thumb_url }}"{% endif %} alt="نمای {{ destination.TitleC }}" width="512" height="512" decoding="async">
-                            </picture>
+<section class="container nowruz-intro" dir="rtl" aria-labelledby="nowruz-title">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="nowruz-hero{% if nowruz_orbit_preview %} nowruz-hero--orbit{% endif %}" data-nowruz-slider role="region" aria-label="بنر تورهای نوروز">
+                <figure class="nowruz-hero__window">
+                    <div class="nowruz-slider__stage" data-nowruz-stage>
+                        <div class="nowruz-slider__image{% if nowruz_banner_wide %} nowruz-slider__image--wide{% endif %} is-active" data-nowruz-slide data-nowruz-slide-country="" aria-hidden="false">
+                            <div class="nowruz-slider__camera">
+                                <picture>
+                                    <source media="(max-width: 767px)" srcset="{{ nowruz_banner_window }}" width="720" height="640">
+                                    <img src="{{ nowruz_banner }}" alt="{% if nowruz_orbit_preview %}منظره سفر نوروزی{% else %}نمای سفر نوروزی از پنجره هواپیما{% endif %}" width="1280" height="720" fetchpriority="high" decoding="async">
+                                </picture>
+                            </div>
                         </div>
-                    </div>
-                {% endfor %}
-            </div>
-            <figcaption class="visually-hidden" data-nowruz-view-label>همه مقصدها</figcaption>
-        </figure>
-        {% if not nowruz_orbit_preview %}<picture class="nowruz-hero__cabin" aria-hidden="true">
-            {% static 'assets/images/nowruz-aircraft-tall.webp' as cabin_tall_static %}
-            {% static 'assets/images/nowruz-aircraft-wide.webp' as cabin_wide_static %}
-            <source media="(max-width: 767px)" srcset="{{ nowruz_cabin_tall|default:cabin_tall_static }}">
-            <img src="{{ nowruz_cabin_wide|default:cabin_wide_static }}?v=2" alt="" width="1450" height="604" fetchpriority="high" decoding="async">
-        </picture>{% endif %}
-        <div class="nowruz-hero__layout">
-            {% if not nowruz_orbit_preview %}<nav class="tour-breadcrumb-ui" aria-label="مسیر صفحه">
-                <a href="{% url 'index-page' %}">آرزوی سفر</a>
-                <span aria-hidden="true">›</span>
-                <a href="{% url 'all-tour' %}">تور</a>
-                <span aria-hidden="true">›</span>
-                <span aria-current="page">نوروز</span>
-            </nav>{% endif %}
-            <div class="nowruz-hero__copy">
-                <h1 id="nowruz-title">{{ nowruz_page.title }}</h1>
-                {% if nowruz_page.short_content %}<div class="nowruz-hero__description">{{ nowruz_page.short_content|safe }}</div>{% endif %}
-                {% if nowruz_orbit_preview %}
-                    <a class="nowruz-hero__link" data-nowruz-show-all href="?show=all#nowruz-results">مشاهده همه تورها <span aria-hidden="true">↓</span></a>
-                {% else %}
-                    <a class="nowruz-hero__link" href="#nowruz-results">مشاهده تورهای نوروز <span aria-hidden="true">↓</span></a>
-                {% endif %}
-            </div>
-            {% if countries %}
-                <div class="nowruz-countries" role="group" {% if nowruz_orbit_preview %}aria-label="کشور مقصد"{% else %}aria-labelledby="nowruz-country-label"{% endif %} data-nowruz-countries>
-                    {% if not nowruz_orbit_preview %}<span class="nowruz-countries__label" id="nowruz-country-label">کشور مقصد</span>{% endif %}
-                    <div class="nowruz-countries__options">
-                        {% if not nowruz_orbit_preview %}
-                        <button type="button" class="nowruz-country" data-nowruz-country="" aria-current="true" aria-pressed="true" aria-controls="all-tours">
-                            <span class="nowruz-country__fallback" aria-hidden="true">🌐</span>
-                            <span class="nowruz-country__name">همه مقصدها</span>
-                        </button>
-                        {% endif %}
-                        {% for destination, thumb_url in nowruz_gallery_countries %}
-                            <button type="button" class="nowruz-country"{% if nowruz_orbit_preview %} data-nowruz-gallery-country="{{ destination.id|unlocalize }}"{% else %} data-nowruz-country="{{ destination.id|unlocalize }}"{% endif %} aria-controls="all-tours" aria-pressed="false">
-                                {% if thumb_url %}
-                                    <span class="nowruz-country__fallback" aria-hidden="true">{{ destination.TitleC|first }}</span>
-                                {% elif destination.country_icon %}
-                                    <img src="{{ destination.country_icon.url }}" alt="" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low">
-                                {% elif destination.Flagimg %}
-                                    <img class="nowruz-country__flag" src="{{ destination.Flagimg.url }}" alt="" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low">
-                                {% else %}
-                                    <span class="nowruz-country__fallback" aria-hidden="true">{{ destination.TitleC|first }}</span>
-                                {% endif %}
-                                <span class="nowruz-country__name">{{ destination.TitleC }}</span>
-                            </button>
+                        {% for destination, image_url, mobile_url, thumb_url in nowruz_scenes %}
+                            <div class="nowruz-slider__image{% if mobile_url %} nowruz-slider__image--wide{% endif %}" data-nowruz-slide data-nowruz-slide-country="{{ destination.id|unlocalize }}" aria-hidden="true">
+                                <div class="nowruz-slider__camera">
+                                    <picture>
+                                        {% if mobile_url %}<source media="(max-width: 767px)" data-nowruz-scene-srcset="{{ mobile_url }}">{% endif %}
+                                        <img class="nowruz-slider__destination-photo" data-nowruz-scene-src="{{ image_url }}"{% if thumb_url %} data-nowruz-thumb-src="{{ thumb_url }}"{% endif %} alt="نمای {{ destination.TitleC }}" width="512" height="512" decoding="async">
+                                    </picture>
+                                </div>
+                            </div>
                         {% endfor %}
                     </div>
+                    <figcaption class="visually-hidden" data-nowruz-view-label>همه مقصدها</figcaption>
+                </figure>
+                {% if not nowruz_orbit_preview %}<picture class="nowruz-hero__cabin" aria-hidden="true">
+                    {% static 'assets/images/nowruz-aircraft-tall.webp' as cabin_tall_static %}
+                    {% static 'assets/images/nowruz-aircraft-wide.webp' as cabin_wide_static %}
+                    <source media="(max-width: 767px)" srcset="{{ nowruz_cabin_tall|default:cabin_tall_static }}">
+                    <img src="{{ nowruz_cabin_wide|default:cabin_wide_static }}?v=2" alt="" width="1450" height="604" fetchpriority="high" decoding="async">
+                </picture>{% endif %}
+                <div class="nowruz-hero__layout">
+                    {% if not nowruz_orbit_preview %}<nav class="tour-breadcrumb-ui" aria-label="مسیر صفحه">
+                        <a href="{% url 'index-page' %}">آرزوی سفر</a>
+                        <span aria-hidden="true">›</span>
+                        <a href="{% url 'all-tour' %}">تور</a>
+                        <span aria-hidden="true">›</span>
+                        <span aria-current="page">نوروز</span>
+                    </nav>{% endif %}
+                    <div class="nowruz-hero__copy">
+                        <h1 id="nowruz-title">{{ nowruz_page.title }}</h1>
+                        {% if nowruz_page.short_content %}<div class="nowruz-hero__description">{{ nowruz_page.short_content|safe }}</div>{% endif %}
+                        {% if nowruz_orbit_preview %}
+                            <a class="nowruz-hero__link" data-nowruz-show-all href="?show=all#nowruz-results">مشاهده همه تورها <span aria-hidden="true">↓</span></a>
+                        {% else %}
+                            <a class="nowruz-hero__link" href="#nowruz-results">مشاهده تورهای نوروز <span aria-hidden="true">↓</span></a>
+                        {% endif %}
+                    </div>
+                    {% if countries %}
+                        <div class="nowruz-countries" role="group" {% if nowruz_orbit_preview %}aria-label="کشور مقصد"{% else %}aria-labelledby="nowruz-country-label"{% endif %} data-nowruz-countries>
+                            {% if not nowruz_orbit_preview %}<span class="nowruz-countries__label" id="nowruz-country-label">کشور مقصد</span>{% endif %}
+                            <div class="nowruz-countries__options">
+                                {% if not nowruz_orbit_preview %}
+                                <button type="button" class="nowruz-country" data-nowruz-country="" aria-current="true" aria-pressed="true" aria-controls="all-tours">
+                                    <span class="nowruz-country__fallback" aria-hidden="true">🌐</span>
+                                    <span class="nowruz-country__name">همه مقصدها</span>
+                                </button>
+                                {% endif %}
+                                {% for destination, thumb_url in nowruz_gallery_countries %}
+                                    <button type="button" class="nowruz-country"{% if nowruz_orbit_preview %} data-nowruz-gallery-country="{{ destination.id|unlocalize }}"{% else %} data-nowruz-country="{{ destination.id|unlocalize }}"{% endif %} aria-controls="all-tours" aria-pressed="false">
+                                        {% if thumb_url %}
+                                            <span class="nowruz-country__fallback" aria-hidden="true">{{ destination.TitleC|first }}</span>
+                                        {% elif destination.country_icon %}
+                                            <img src="{{ destination.country_icon.url }}" alt="" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low">
+                                        {% elif destination.Flagimg %}
+                                            <img class="nowruz-country__flag" src="{{ destination.Flagimg.url }}" alt="" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low">
+                                        {% else %}
+                                            <span class="nowruz-country__fallback" aria-hidden="true">{{ destination.TitleC|first }}</span>
+                                        {% endif %}
+                                        <span class="nowruz-country__name">{{ destination.TitleC }}</span>
+                                    </button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
                 </div>
-            {% endif %}
+            </div>
         </div>
     </div>
 </section>

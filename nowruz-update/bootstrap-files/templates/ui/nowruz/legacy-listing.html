@@ -15,10 +15,10 @@
         {% include 'ui/nowruz/meta.html' %}
         <link rel="preload" as="image" href="{{ nowruz_banner_window }}" media="(max-width: 767px)" fetchpriority="high">
         <link rel="preload" as="image" href="{{ nowruz_banner }}" media="(min-width: 768px)" fetchpriority="high">
-        <link rel="stylesheet" href="{% url 'nowruz_asset' asset='css/nowruz-listing.css' %}?v=20261213-aircraft-v2">
+        <link rel="stylesheet" href="{% url 'nowruz_asset' asset='css/nowruz-listing.css' %}?v=20261214-compact">
         <script src="{% url 'nowruz_asset' asset='js/nowruz-listing.js' %}?v=20261213-gallery-v4" defer></script>
         {% if nowruz_orbit_preview %}
-            <link rel="stylesheet" href="{% url 'nowruz_asset' asset='css/nowruz-orbit.css' %}?v=6">
+            <link rel="stylesheet" href="{% url 'nowruz_asset' asset='css/nowruz-orbit.css' %}?v=20261214-compact">
             <script src="{% url 'nowruz_asset' asset='js/nowruz-orbit.js' %}?v=5" defer></script>
         {% endif %}
 

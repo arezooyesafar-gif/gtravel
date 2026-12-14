@@ -1,12 +1,12 @@
 .nowruz-page .nowruz-hero--orbit {
     --nowruz-country-rail: 0px;
-    --nowruz-orbit-photo-size: clamp(43px, 4.2vw, 62px);
-    --nowruz-orbit-selected-size: clamp(64px, 6vw, 88px);
+    --nowruz-orbit-photo-size: clamp(40px, 3.8vw, 44px);
+    --nowruz-orbit-selected-size: clamp(52px, 4.9vw, 56px);
     background: #102731;
 }
 
 .nowruz-page .nowruz-hero--orbit:has(.nowruz-countries) {
-    --nowruz-country-rail: clamp(116px, 14vw, 196px);
+    --nowruz-country-rail: clamp(96px, 11vw, 140px);
 }
 
 .nowruz-hero--orbit .nowruz-slider__stage {
@@ -52,19 +52,19 @@
     grid-template-rows: 1fr;
     gap: 0;
     width: 100%;
-    min-height: clamp(590px, 78svh, 770px);
+    min-height: 400px;
     padding: 0;
 }
 
 .nowruz-hero--orbit .nowruz-hero__copy {
     justify-self: start;
-    margin-inline: clamp(20px, 5vw, 78px);
+    margin-inline: clamp(16px, 3.2vw, 44px);
     padding-block: 18px;
     text-align: right;
 }
 
 .nowruz-hero--orbit .nowruz-hero__copy h1 {
-    font-size: clamp(40px, 6vw, 86px);
+    font-size: clamp(34px, 4.7vw, 60px);
     line-height: 1.18;
 }
 
@@ -97,7 +97,7 @@
     position: relative;
     display: block;
     overflow: visible;
-    height: clamp(438px, 42vw, 550px);
+    height: 376px;
     touch-action: pinch-zoom;
     max-height: none;
     padding: 0;
@@ -125,7 +125,7 @@
     min-width: 0;
     min-height: 0;
     padding: 0;
-    gap: 5px;
+    gap: 4px;
     transform: translate(-50%, -50%);
     background: none;
     border: 0;
@@ -162,7 +162,7 @@
 }
 
 .nowruz-hero--orbit .nowruz-country__name {
-    padding: 3px 8px;
+    padding: 2px 8px;
     border-radius: 99px;
     background: #102733e8;
     max-width: 100%;
@@ -185,7 +185,7 @@
     }
 
     .nowruz-hero--orbit .nowruz-hero__layout {
-        min-height: 455px;
+        min-height: 400px;
     }
 
     .nowruz-hero--orbit .nowruz-hero__copy { margin-inline: 14px; }

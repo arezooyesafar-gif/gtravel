@@ -4,6 +4,19 @@
     padding-block: 64px 28px;
 }
 
+.nowruz-intro {
+    margin-block-start: 16px;
+}
+
+body:has(.nowruz-page) .main_header .cta-call .phone-image img {
+    top: 50%;
+    left: 8px;
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    transform: translateY(-50%);
+}
+
 .nowruz-countries {
     width: 100%;
     max-width: 430px;
@@ -88,6 +101,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    border-radius: 30px;
     background: #182b44;
     color: #fff;
 }
@@ -121,7 +135,7 @@
     gap: clamp(12px, 1.8vw, 26px);
     width: min(91%, 1320px);
     margin-inline: auto;
-    min-height: clamp(550px, 74svh, 730px);
+    min-height: 400px;
     padding-block: clamp(18px, 4svh, 42px) clamp(19px, 5svh, 44px);
     pointer-events: none;
 }
