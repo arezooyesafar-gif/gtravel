@@ -1,0 +1,371 @@
+.travelogue-page {
+    padding-top: 63px;
+}
+
+.travelogue-page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.travelogue-page-heading .blog_sec_title {
+    margin: 0;
+    min-height: 0;
+}
+
+.travelogue-start,
+.travelogue-add-photo,
+.travelogue-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid #c8dce9;
+    border-radius: 9px;
+    background: #edf6fb;
+    color: #155677;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.travelogue-start:hover,
+.travelogue-add-photo:hover {
+    background: #e1f1fb;
+    color: #103f58;
+}
+
+.travelogue-form-card {
+    --travelogue-ink: #17314a;
+    --travelogue-muted: #52657a;
+    --travelogue-line: #d3dee7;
+    --travelogue-error: #a5241a;
+    margin: 26px 0;
+    border: 1px solid #dfe8ef;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgb(23 49 74 / 7%);
+    color: var(--travelogue-ink);
+    scroll-margin-top: 85px;
+}
+
+.travelogue-form-banner {
+    padding: 14px clamp(16px, 3vw, 26px);
+    border-radius: 19px 19px 0 0;
+    border-bottom: 1px solid #dfe8ef;
+    background: #edf6fb;
+}
+
+.travelogue-form-banner h2 {
+    margin: 0;
+    color: #17314a;
+    font-family: inherit;
+    font-size: clamp(21px, 2.4vw, 28px);
+    font-weight: 800;
+}
+
+.travelogue-form {
+    padding: clamp(14px, 2.5vw, 24px);
+}
+
+.travelogue-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+}
+
+.travelogue-field {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.travelogue-destination {
+    grid-column: 1 / -1;
+}
+
+.travelogue-field label,
+.travelogue-field legend,
+.travelogue-story-heading label {
+    display: block;
+    margin: 0 0 7px;
+    padding: 0;
+    font-size: .94rem;
+    font-weight: 700;
+    color: var(--travelogue-ink);
+}
+
+.travelogue-field input,
+.travelogue-field select,
+.travelogue-editor textarea {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--travelogue-line);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--travelogue-ink);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.travelogue-field input,
+.travelogue-field select {
+    min-height: 46px;
+}
+
+.travelogue-field input::placeholder,
+.travelogue-editor textarea::placeholder {
+    color: #5e7084;
+    opacity: 1;
+}
+
+.travelogue-field input[dir="ltr"] {
+    text-align: left;
+}
+
+.travelogue-date-selects {
+    display: grid;
+    grid-template-columns: .8fr 1.15fr .95fr;
+    gap: 7px;
+}
+
+.travelogue-date-selects select {
+    appearance: none;
+    padding-inline: 8px 26px;
+    background:
+        linear-gradient(45deg, transparent 50%, #52657a 50%) left 9px center / 5px 5px no-repeat,
+        linear-gradient(135deg, #52657a 50%, transparent 50%) left 14px center / 5px 5px no-repeat,
+        #fff;
+}
+
+.travelogue-story {
+    margin-top: 15px;
+}
+
+.travelogue-story-heading {
+    position: sticky;
+    top: 63px;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-block: 4px;
+    background: #fff;
+}
+
+.travelogue-story-heading label {
+    margin: 0;
+}
+
+.travelogue-add-photo span {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.travelogue-add-photo[hidden],
+.travelogue-form[hidden],
+.travelogue-help[hidden],
+.travelogue-error-summary[hidden] {
+    display: none;
+}
+
+.travelogue-editor {
+    display: grid;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+.travelogue-editor textarea {
+    display: block;
+    min-height: 64px;
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+.travelogue-editor textarea:only-child {
+    min-height: 138px;
+}
+
+.travelogue-editor-photo {
+    width: 100%;
+    margin: 0;
+    padding: 9px;
+    border: 1px solid #d8e6ee;
+    border-radius: 12px;
+    background: #f4f9fc;
+}
+
+.travelogue-editor-photo img {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    border-radius: 9px;
+    object-fit: contain;
+}
+
+.travelogue-editor-photo button {
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 6px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--travelogue-error);
+    font: inherit;
+    cursor: pointer;
+}
+
+.travelogue-help,
+.travelogue-form-actions p {
+    margin: 7px 0 0;
+    color: var(--travelogue-muted);
+    font-size: .85rem;
+    line-height: 1.8;
+}
+
+.travelogue-photo-status:empty,
+.travelogue-field-errors:empty {
+    display: none;
+}
+
+.travelogue-form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e5ecf2;
+}
+
+.travelogue-form-actions p {
+    margin: 0;
+}
+
+.travelogue-submit {
+    flex-shrink: 0;
+    min-height: 48px;
+    padding-inline: 25px;
+    border-color: #0c638d;
+    background: #0c638d;
+    color: #fff;
+}
+
+.travelogue-submit:hover {
+    border-color: #114f70;
+    background: #114f70;
+}
+
+.travelogue-form-card button:disabled {
+    cursor: default;
+    opacity: .65;
+}
+
+.travelogue-form-card :is(input, select, textarea, button):focus-visible,
+.travelogue-start:focus-visible {
+    outline: 2px solid #1974a7;
+    outline-offset: 3px;
+}
+
+.travelogue-field-errors,
+.travelogue-error-summary {
+    color: var(--travelogue-error);
+    font-size: .875rem;
+}
+
+.travelogue-field-errors :is(ul, p) {
+    list-style: none;
+    margin: 5px 0 0;
+    padding: 0;
+}
+
+.travelogue-error-summary,
+.travelogue-success {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fff0ef;
+    scroll-margin-top: 85px;
+}
+
+.travelogue-form-card [aria-invalid="true"] {
+    border-color: #bd4438;
+}
+
+.travelogue-success {
+    margin: 16px;
+    background: #e8f7ed;
+    color: #1b6039;
+}
+
+.travelogue-trip-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 4px 0 14px;
+    color: #52657a;
+    font-size: .9rem;
+}
+
+.travelogue-photo {
+    margin: 16px 0;
+}
+
+.travelogue-photo img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 12px;
+}
+
+@media (max-width: 575px) {
+    body.travelogue-form-in-view #calc_btn {
+        visibility: hidden;
+    }
+
+    .travelogue-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px 12px;
+    }
+
+    .travelogue-form-card {
+        border-radius: 15px;
+        scroll-margin-top: 72px;
+    }
+
+    .travelogue-form-banner {
+        border-radius: 14px 14px 0 0;
+    }
+
+    .travelogue-form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .travelogue-start,
+    .travelogue-add-photo {
+        padding-inline: 14px;
+    }
+}
+
+@media (min-width: 350px) and (max-width: 575px) {
+    .travelogue-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .travelogue-fields .travelogue-field:nth-child(n + 3) {
+        grid-column: 1 / -1;
+    }
+}

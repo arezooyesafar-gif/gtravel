@@ -1,3 +1,10 @@
+import re
+from uuid import uuid4
+from django.db import transaction
+from django.urls import reverse
+from django.utils.html import format_html, format_html_join, linebreaks
+from django.utils.safestring import mark_safe
+from tour.travelogue import TravelDateField, TravelPhotoField
 from .models import *
 from django import forms
 from jalali_date.fields import JalaliDateField
@@ -806,6 +813,8 @@ class SlideshowCreateForm(forms.ModelForm):
         fields = '__all__'
 
 class PMemoriesForm(forms.ModelForm):
+    travel_date = TravelDateField(label='تاریخ سفر', required=False)
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['Name'].widget.attrs.update({
@@ -841,6 +850,11 @@ class PMemoriesForm(forms.ModelForm):
             'id': 'memori-message',
             'placeholder': 'خاطرات سفر '
         })
+        widget = self.fields['Message'].widget
+        widget.config = {
+            **widget.config,
+            'extraAllowedContent': 'figure(travelogue-photo); img[src,alt,width,height,loading,decoding]',
+        }
         self.fields['publish'].widget.attrs.update({
             'class': 'text-input',
         })
@@ -854,6 +868,94 @@ class PMemoriesForm(forms.ModelForm):
     class Meta:
         model = PMemories
         exclude = ['created_date']
+
+
+class PublicMemoriesForm(forms.ModelForm):
+    submission_key = forms.UUIDField(required=False, initial=uuid4, widget=forms.HiddenInput)
+    travel_date = TravelDateField(label='تاریخ سفر')
+    destination = forms.CharField(
+        label='مقصد سفر',
+        max_length=160,
+        widget=forms.TextInput(attrs={'placeholder': 'مثلاً مسکو، روسیه'}),
+        error_messages={'required': 'مقصد سفر را وارد کنید.'},
+    )
+    Message = forms.CharField(
+        label='متن سفرنامه',
+        required=False,
+        strip=False,
+        max_length=10000,
+        widget=forms.Textarea(attrs={
+            'rows': 5, 'placeholder': 'از کجا شروع شد؟ درباره جاهایی که دیدید یا خاطره‌ای که دوست داشتید بنویسید.',
+        }),
+        error_messages={'max_length': 'متن سفرنامه حداکثر ۱۰٬۰۰۰ نویسه است.'},
+    )
+    story_parts = forms.JSONField(required=False, widget=forms.HiddenInput, error_messages={
+        'invalid': 'ترتیب متن و عکس‌ها خوانده نشد. دوباره ارسال کنید.',
+    })
+    story_photos = TravelPhotoField(required=False)
+
+    def clean_Mobile(self):
+        mobile = re.sub(r'[\s()-]', '', self.cleaned_data['Mobile'].translate(_FA_AR_DIGITS))
+        if mobile.startswith('00'):
+            mobile = '+' + mobile[2:]
+        if not re.fullmatch(r'09[0-9]{9}|\+[1-9][0-9]{6,14}', mobile):
+            raise forms.ValidationError('شماره موبایل را به شکل ۰۹… یا با کد کشور وارد کنید.')
+        return mobile
+
+    def clean(self):
+        cleaned = super().clean()
+        if any(name in self.errors for name in ('Message', 'story_parts', 'story_photos')):
+            return cleaned
+        parts = cleaned['story_parts']
+        if parts is None:
+            parts = [cleaned['Message']]
+        if (not isinstance(parts, list) or len(parts) != len(cleaned['story_photos']) + 1
+                or any(not isinstance(part, str) for part in parts)):
+            self.add_error('Message', 'ترتیب متن و عکس‌ها خوانده نشد. دوباره ارسال کنید.')
+        elif not any(part.strip() for part in parts):
+            self.add_error('Message', 'متن سفرنامه را وارد کنید.')
+        elif sum(map(len, parts)) > 10000:
+            self.add_error('Message', 'متن سفرنامه حداکثر ۱۰٬۰۰۰ نویسه است.')
+        else:
+            cleaned['story_parts'] = parts
+        return cleaned
+
+    @transaction.atomic
+    def save_submission(self):
+        self.instance.headline = f"سفر به {self.cleaned_data['destination']}"
+        self.instance.submission_key = self.cleaned_data['submission_key']
+        memory = super().save()
+        parts = self.cleaned_data['story_parts']
+        blocks = []
+        for part, (image, width, height) in zip(parts, self.cleaned_data['story_photos']):
+            if part.strip():
+                blocks.append(mark_safe(linebreaks(part, autoescape=True)))
+            photo = PMemoryPhoto.objects.create(memory=memory, image=image)
+            blocks.append(format_html(
+                '<figure class="travelogue-photo"><img src="{}" width="{}" height="{}" alt="{}" loading="lazy" decoding="async"></figure>',
+                reverse('memory-photo', args=[photo.pk]), width, height, f'عکس سفر به {memory.destination}',
+            ))
+        if parts[-1].strip():
+            blocks.append(mark_safe(linebreaks(parts[-1], autoescape=True)))
+        memory.Message = format_html_join('\n', '{}', ((block,) for block in blocks))
+        memory.save(update_fields=['Message'])
+        return memory
+
+    class Meta:
+        model = PMemories
+        fields = ['Name', 'Family', 'Mobile', 'travel_date', 'destination', 'Message']
+        labels = {'Name': 'نام', 'Family': 'نام خانوادگی', 'Mobile': 'شماره موبایل'}
+        widgets = {
+            'Name': forms.TextInput(attrs={'autocomplete': 'given-name', 'placeholder': 'مثلاً سارا'}),
+            'Family': forms.TextInput(attrs={'autocomplete': 'family-name', 'placeholder': 'مثلاً رضایی'}),
+            'Mobile': forms.TextInput(attrs={'inputmode': 'tel', 'autocomplete': 'tel', 'placeholder': '۰۹۱۲۳۴۵۶۷۸۹', 'dir': 'ltr'}),
+        }
+        error_messages = {
+            'Name': {'required': 'نام را وارد کنید.'},
+            'Family': {'required': 'نام خانوادگی را وارد کنید.'},
+            'Mobile': {'required': 'شماره موبایل را وارد کنید.'},
+        }
+
 
 
 class CreateMemoryCategoryForm(forms.ModelForm):

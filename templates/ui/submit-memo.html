@@ -55,7 +55,7 @@
                                     {{memory.Name}} {{memory.Family}}
                                 </div>
                                 <div class="memo-message">
-                                   <p> {{memory.Message|safe|truncatechars:400}}</p> 
+                                   <p> {{memory.Message|striptags|truncatechars:400}}</p>
                                 </div>
                                 <div class="read-more-memo">
                                     <a class="read-more-m" href="#">مطالعه کامل سفرنامه</a>

@@ -1,3 +1,4 @@
+import re
 import json
 import random
 from html import unescape
@@ -1683,9 +1684,14 @@ def OrderTrack(request):
 def singleMemoView(request, id):
     items = spacial_destinations.objects.select_related('country', 'city').filter(show_homepage=True)
     tours_country_list = get_tours_country_list()
-    memo = PMemories.objects.get(id=id)
-    memo.viewCount += 1
-    memo.save()
+    memories = PMemories.objects.all()
+    if not (request.user.is_superuser or hasattr(request.user, 'staff_access')):
+        memories = memories.filter(publish=True)
+    memo = get_object_or_404(memories, id=id)
+    memo.viewCount = (memo.viewCount or 0) + 1
+    memo.save(update_fields=['viewCount'])
+    message = re.sub(r'</(?:p|div|li|h[1-6])\s*>|<br\s*/?>', ' ', memo.Message or '', flags=re.IGNORECASE)
+    memo_description = ' '.join(unescape(strip_tags(message)).split())[:150]
     spacialTours = get_spacial_tours()
     forms2 = SubscribeForm()
     if request.method == 'POST':
@@ -1695,6 +1701,7 @@ def singleMemoView(request, id):
             return redirect('/')
     context = {
         'Memo': memo,
+        'memo_description': memo_description,
         'Sub': forms2,
         'pubTours': spacialTours,
         'tour_countries': tours_country_list,

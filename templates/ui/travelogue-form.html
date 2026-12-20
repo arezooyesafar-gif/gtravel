@@ -1,0 +1,70 @@
+{% load l10n %}
+<section class="travelogue-form-card" id="memory-submission" aria-labelledby="travelogue-heading">
+    <div class="travelogue-form-banner">
+        <h2 id="travelogue-heading">سفرنامه‌تان را بنویسید</h2>
+    </div>
+
+    {% for message in messages %}
+        <p class="travelogue-success" role="status" tabindex="-1">{{ message }}</p>
+    {% endfor %}
+    <form class="travelogue-form" method="post" action="{% url 'memories' %}#memory-submission"
+          enctype="multipart/form-data" novalidate
+          data-travelogue-form data-photo-limit="{{ travel_photo_limit|unlocalize }}"
+          data-photo-bytes="{{ travel_photo_bytes|unlocalize }}">
+        {% csrf_token %}
+        {{ Form.submission_key }}
+        <div class="travelogue-field-errors" data-errors-for="submission_key">{{ Form.submission_key.errors }}</div>
+        <p id="memory-submission-errors" class="travelogue-error-summary" role="alert" tabindex="-1"{% if not Form.errors %} hidden{% endif %}>
+            لطفاً موارد مشخص‌شده را اصلاح کنید و دوباره ارسال کنید.
+        </p>
+        <div class="travelogue-field-errors" data-errors-for="__all__">{{ Form.non_field_errors }}</div>
+        <div class="travelogue-fields">
+            <div class="travelogue-field">
+                <label for="{{ Form.Name.id_for_label }}">{{ Form.Name.label }}</label>
+                {{ Form.Name }}
+                <div class="travelogue-field-errors" data-errors-for="Name">{{ Form.Name.errors }}</div>
+            </div>
+            <div class="travelogue-field">
+                <label for="{{ Form.Family.id_for_label }}">{{ Form.Family.label }}</label>
+                {{ Form.Family }}
+                <div class="travelogue-field-errors" data-errors-for="Family">{{ Form.Family.errors }}</div>
+            </div>
+            <div class="travelogue-field">
+                <label for="{{ Form.Mobile.id_for_label }}">{{ Form.Mobile.label }}</label>
+                {{ Form.Mobile }}
+                <div class="travelogue-field-errors" data-errors-for="Mobile">{{ Form.Mobile.errors }}</div>
+            </div>
+            <fieldset class="travelogue-field travelogue-date">
+                <legend>{{ Form.travel_date.label }}</legend>
+                <div class="travelogue-date-selects">{{ Form.travel_date }}</div>
+                <div class="travelogue-field-errors" data-errors-for="travel_date">{{ Form.travel_date.errors }}</div>
+            </fieldset>
+            <div class="travelogue-field travelogue-destination">
+                <label for="{{ Form.destination.id_for_label }}">{{ Form.destination.label }}</label>
+                {{ Form.destination }}
+                <div class="travelogue-field-errors" data-errors-for="destination">{{ Form.destination.errors }}</div>
+            </div>
+        </div>
+
+        <div class="travelogue-story">
+            <div class="travelogue-story-heading">
+                <label for="{{ Form.Message.id_for_label }}">{{ Form.Message.label }}</label>
+                <button type="button" class="travelogue-add-photo" data-add-photo hidden>
+                    <span aria-hidden="true">+</span> افزودن عکس
+                </button>
+            </div>
+            <p class="travelogue-help" id="travelogue-photo-help" data-photo-help hidden>روی هر جای متن که می‌خواهید عکس بیاید بزنید و «افزودن عکس» را انتخاب کنید.</p>
+            <input type="file" accept="image/jpeg,image/png,image/webp" data-photo-picker hidden aria-label="انتخاب عکس سفر">
+            <div class="travelogue-editor" data-story-editor>{{ Form.Message }}</div>
+            <p class="travelogue-help travelogue-photo-status" data-photo-status role="status" aria-live="polite"></p>
+            <div class="travelogue-field-errors" data-errors-for="Message">{{ Form.Message.errors }}</div>
+            <div class="travelogue-field-errors" data-errors-for="story_parts">{{ Form.story_parts.errors }}</div>
+            <div class="travelogue-field-errors" data-errors-for="story_photos">{{ Form.story_photos.errors }}</div>
+        </div>
+
+        <div class="travelogue-form-actions">
+            <p>سفرنامه پس از بررسی منتشر می‌شود. شماره موبایل در سایت نمایش داده نمی‌شود.</p>
+            <button type="submit" class="travelogue-submit" data-submit-travelogue>ارسال سفرنامه</button>
+        </div>
+    </form>
+</section>

@@ -631,7 +631,10 @@ class PMemories(models.Model):
     Name = models.CharField(max_length=300)
     Family = models.CharField(max_length=300)
     Mobile = models.CharField(max_length=100)
-    Email = models.CharField(max_length=100)
+    Email = models.CharField(max_length=100, blank=True)
+    travel_date = models.DateField('تاریخ سفر', null=True, blank=True)
+    destination = models.CharField('مقصد سفر', max_length=160, blank=True)
+    submission_key = models.UUIDField(unique=True, null=True, editable=False)
     img1 = ResizedImageField(force_format='WEBP', quality=75, upload_to='media/memories/', null=True, blank=True)
     img2 = ResizedImageField(force_format='WEBP', quality=75, upload_to='media/memories/', null=True, blank=True)
     Message = RichTextUploadingField(config_name='col_lg_8', null=True, blank=True)
@@ -650,6 +653,12 @@ class PMemories(models.Model):
         verbose_name='وضعیت نمایش در موتورهای جستجو (SEO)',
         help_text='تنظیم کنید که این صفحه در گوگل دیده شود یا خیر'
     )
+
+
+class PMemoryPhoto(models.Model):
+    memory = models.ForeignKey(PMemories, on_delete=models.CASCADE, related_name='travel_photos')
+    image = models.BinaryField(editable=False)
+
 
 class TourReview(models.Model):
     """نظر مشتری دربارهٔ تورهای یک کشور.

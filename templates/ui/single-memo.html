@@ -13,6 +13,7 @@
     <meta name="keywords"
           content="تورهای داخلی,تورهای خارجی,تورهای نمایشگاهی,تورهای ارزان قیمت,تور ترکیه,تور روسیه,تور قسطی,تور اقساطی,آرزوی سفر">
     <title> سفرنامه - {{ Memo.Name }} {{ Memo.Family }} | شرکت خدمات مسافرت هوایی و گردشگری آرزو سفر پارسیان</title>
+    <link rel="stylesheet" href="{% static 'assets/css/travelogue.css' %}?v=2">
 </head>
 <body>
 {% include 'ui/base/header.html' %}
@@ -64,8 +65,16 @@
                                 <h1 class="headline-memo">
                                     {{ Memo.headline }}
                                 </h1>
+                                {% if Memo.destination or Memo.travel_date %}
+                                    <div class="travelogue-trip-details">
+                                        {% if Memo.destination %}<span>مقصد {{ Memo.destination }}</span>{% endif %}
+                                        {% if Memo.travel_date %}
+                                            <span>تاریخ سفر <time datetime="{{ Memo.travel_date|date:'Y-m-d' }}">{{ Memo.travel_date|to_jalali:'%Y/%m/%d' }}</time></span>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
                                 <div class="memo-message">
-                                    <p> {{ Memo.Message|responsive_html|safe }}</p>
+                                    {{ Memo.Message|responsive_html|safe }}
                                 </div>
                             </div>
                         </div>

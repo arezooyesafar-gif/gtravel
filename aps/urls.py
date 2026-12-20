@@ -1,3 +1,4 @@
+from tour.views.views import memory_photo
 import decimal
 from django.contrib import admin
 from django.http import HttpResponse
@@ -214,6 +215,7 @@ urlpatterns = [
     path('llms.txt', read_llms),
     path('google953f8aa654184902.html', read_search),
     path('memories', (PMemoriesCreate), name='memories'),
+    path('memories/photo/<int:id>', memory_photo, name='memory-photo'),
     path('itineraries/<str:slug>', (CategoryMemo), name='memory-category'),
     path('read-jounery/<int:id>', (singleMemoView), name='read-jounery'),
     path('order-track', orderView, name='order-track'),

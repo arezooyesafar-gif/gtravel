@@ -44,7 +44,7 @@
                                                     <h2 class="memories-headline">{{ memo.headline }}</h2>
                                                 {% endif %}
                                                 <div class="memo-message">
-                                                    {{memo.Message|safe|truncatechars:200}}
+                                                    {{memo.Message|striptags|truncatechars:200}}
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-lg-8">

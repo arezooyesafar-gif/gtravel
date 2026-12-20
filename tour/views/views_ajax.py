@@ -1,3 +1,4 @@
+from tour.pms_manager import superuser_required
 from django.core.paginator import Paginator
 from django.shortcuts import render
 from blog.dataset import get_all_blog_posts
@@ -228,6 +229,7 @@ def ajax_order_list(request):
     return render(request, 'ajax/ajax_order_list.html', context)
 
 
+@superuser_required(login_url='login')
 def ajax_memories_list(request):
     memories = get_all_memories()
     mobile = request.GET.get('mobile')

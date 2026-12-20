@@ -1,3 +1,10 @@
+from django.db import IntegrityError
+from django.db.models import OuterRef, Subquery
+from django.urls import reverse
+from django.views.decorators.http import require_safe
+from django.shortcuts import get_object_or_404
+from django.http import JsonResponse
+from tour.travelogue import TRAVEL_PHOTO_BYTES, TRAVEL_PHOTO_LIMIT
 from blog.dataset import get_all_blog_posts, get_all_blog_cats
 from hotels.forms import CreateHotelMenuForm
 from hotels.models import Hotel_Menu
@@ -161,27 +168,33 @@ def OrderInbox(request):
 
 
 def PMemoriesCreate(request):
+    submitted = request.method == 'POST'
+    wants_json = request.headers.get('Accept') == 'application/json'
+    form = PublicMemoriesForm(request.POST, request.FILES) if submitted else PublicMemoriesForm()
+    if submitted:
+        if form.is_valid():
+            try:
+                form.save_submission()
+            except IntegrityError:
+                key = form.cleaned_data['submission_key']
+                if key is None or not PMemories.objects.filter(submission_key=key).exists():
+                    raise
+            confirmation = 'سفرنامه‌تان ثبت شد و بعد از بررسی در سایت منتشر می‌شود.'
+            if wants_json:
+                return JsonResponse({'message': confirmation})
+            messages.success(request, confirmation)
+            return redirect(reverse('memories') + '#memory-submission')
+        if wants_json:
+            return JsonResponse({'errors': form.errors.get_json_data()}, status=400)
+
     items = spacial_destinations.objects.filter(show_homepage=True)
     tours_country_list = get_tours_country_list()
-    memories = PMemories.objects.filter(publish=True).order_by('-id')
+    first_photo = PMemoryPhoto.objects.filter(memory_id=OuterRef('pk')).order_by('pk').values('pk')[:1]
+    memories = PMemories.objects.filter(publish=True).annotate(cover_photo=Subquery(first_photo)).order_by('-id')
     spacialTours = get_spacial_tours()
     paginator = Paginator(memories, 15)
     PageNumber = request.GET.get('page')
     memories = paginator.get_page(PageNumber)
-    forms = PMemoriesForm()
-    if request.method == 'POST':
-        forms = PMemoriesForm(request.POST)
-        if forms.is_valid():
-            memo = forms.save()
-            message_text = f"کاربر گرامی {memo.Name} {memo.Family} سفرنامه شما با موفقیت ثبت گردید."
-            message = messages.success(request, message_text)
-            return redirect('memories')
-    forms2 = SubscribeForm()
-    if request.method == 'POST':
-        forms = SubscribeForm(request.POST)
-        if forms.is_valid():
-            forms.save()
-            return redirect('/')
     categories = MemoryCategory.objects.all()
     ch_categories = MemoryCategory.objects.exclude(parentCat=None)
     ch_cat_number = []
@@ -189,15 +202,17 @@ def PMemoriesCreate(request):
         ch_cat_number.append(MemoryCategory.objects.filter(parentCat=i).count())
     parent_categories = zip(categories, ch_cat_number)
     
-    if PageNumber and int(PageNumber) > 1:
+    if memories.number > 1:
         meta_robots = 'NOINDEX,FOLLOW'
     else:
         meta_robots = 'INDEX,FOLLOW'
 
     context = {
-        'Form': forms,
+        'Form': form,
+        'travel_photo_limit': TRAVEL_PHOTO_LIMIT,
+        'travel_photo_bytes': TRAVEL_PHOTO_BYTES,
         'Memories': memories,
-        'Sub': forms2,
+        'Sub': SubscribeForm(),
         'pubTours': spacialTours,
         'tour_countries': tours_country_list,
         'spacialDest': items,
@@ -207,13 +222,25 @@ def PMemoriesCreate(request):
     }
     return render(request, 'ui/memories.html', context)
 
+
+@require_safe
+def memory_photo(request, id):
+    photos = PMemoryPhoto.objects.select_related('memory').only('image', 'memory__publish')
+    if not (request.user.is_superuser or hasattr(request.user, 'staff_access')):
+        photos = photos.filter(memory__publish=True)
+    photo = get_object_or_404(photos, id=id)
+    response = HttpResponse(photo.image, content_type='image/webp')
+    response['Cache-Control'] = 'public, max-age=300' if photo.memory.publish else 'private, no-store'
+    return response
+
+
 def memoriesSubmit(request, id):
     memories = PMemories.objects.filter(publish=True)
     paginator = Paginator(memories, 15)
     PageNumber = request.GET.get('page')
     memories = paginator.get_page(PageNumber)
     menus = Country.objects.filter(showInMenu=True)
-    memo = PMemories.objects.get(id=id)
+    memo = get_object_or_404(PMemories, id=id, publish=True)
     footer = Footer.objects.all()
     categories = PostCategory.objects.all()
     hotels = Hotel_Data.objects.all()
@@ -235,7 +262,7 @@ def memoriesSubmit(request, id):
             return redirect('/')
     context = {
         'AllCat': categories,
-        'Form': forms,
+        'Form': PublicMemoriesForm(),
         'Memo': memo,
         'Footer': footer,
         'Sub': forms2,

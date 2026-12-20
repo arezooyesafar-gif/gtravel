@@ -10,28 +10,35 @@
     <meta name="description" content="آرزوی سفر ارائه دهنده انواع تورهای مسافرتی (داخلی، خارجی، لوکس و نمایشگاهی) به صورت نقد و اقساط، اخذ و مشاوره انواع ویزای توریستی، رزور بلیط و هتل. آرزوی شما را برآورده میکنیم">
     <meta name="keywords" content="تورهای داخلی,تورهای خارجی,تورهای نمایشگاهی,تورهای ارزان قیمت,تور ترکیه,تور روسیه,تور قسطی,تور اقساطی,آرزوی سفر">
     <title>سفرنامه | شرکت خدمات مسافرت هوایی و گردشگری آرزوی سفر پارسیان</title>
+    <link rel="stylesheet" href="{% static 'assets/css/travelogue.css' %}?v=2">
+    <script src="{% static 'assets/js/travelogue-form.js' %}?v=1" defer></script>
 </head>
 <body>
 {% include 'ui/base/header.html' %}
-<div class="warp">
+<div class="warp travelogue-page">
     <div class="container">
         <div class="row">
             <div class="col-lg-9">
-                {% for msg in messages %}
-                    <p style="position: relative;top: 85px;" class="success">{{ msg }}</p>
-                {% endfor %}
+                <div class="travelogue-page-heading">
+                    <h1 class="blog_sec_title seo-page-heading">سفرنامه‌های مسافران آرزوی سفر</h1>
+                    <a class="travelogue-start" href="#memory-submission">نوشتن سفرنامه</a>
+                </div>
                 <section class="memories">
                     {% for memory in Memories %}
                         <div class="memo-list-card">
                             <div class="row">
-                                <div class="col-lg-4">
-                                    <div class="memories-image">
-                                        {% if memory.img1 %}
-                                        <img loading="lazy" src="{{ memory.img1.url }}">
-                                        {% endif %}
+                                {% if memory.img1 or memory.cover_photo %}
+                                    <div class="col-lg-4">
+                                        <div class="memories-image">
+                                            {% if memory.img1 %}
+                                                <img loading="lazy" src="{{ memory.img1.url }}" alt="{{ memory.headline|default:'عکس سفرنامه' }}">
+                                            {% else %}
+                                                <img loading="lazy" src="{% url 'memory-photo' memory.cover_photo %}" alt="{{ memory.headline }}">
+                                            {% endif %}
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-lg-8">
+                                {% endif %}
+                                <div class="{% if memory.img1 or memory.cover_photo %}col-lg-8{% else %}col-lg-12{% endif %}">
                                     <div class="memory-detail list">
                                         <div class="memory-detail-info">
                                             {% if memory.headline %}
@@ -40,7 +47,7 @@
                                             </h2>
                                             {% endif %}
                                             <div class="memo-message">
-                                                <p> {{ memory.Message|safe|truncatechars:200}}</p>
+                                                <p> {{ memory.Message|striptags|truncatechars:200}}</p>
                                             </div>
                                             <div class="row">
                                                 <div class="col-lg-8">
@@ -78,6 +85,7 @@
                             </div>
                         </div>
                     {% endfor %}
+                    {% if Memories.has_other_pages %}
                     <nav aria-label="Page navigation">
                         <ul class="pagination justify-content-center">
                             {% if Memories.has_previous %}
@@ -109,39 +117,8 @@
                             {% endif %}
                         </ul>
                     </nav>                    
-                    <div class="post-list-card">
-                        <p class="memo-form-heading">ارسال سفرنامه</p>
-                        <form method="POST" novalidate="novalidate">
-                            {% csrf_token %}
-                            <div class="row">
-                                <div class="col-lg-6">{{ Form.Name }}</div>
-                                <div class="col-lg-6">{{ Form.Family }}</div>
-                                <div class="col-lg-6">{{ Form.Mobile }}</div>
-                                <div class="col-lg-6">{{ Form.Email }}</div>
-                                <div class="col-lg-6">{{ Form.img1 }}</div>
-                                <div class="col-lg-6">{{ Form.img2 }}</div>
-                                <div class="col-lg-12">{{ Form.Message }}
-                                    <p class="char-validate">میزان کاراکترهای باقی مانده <span id='info'></span></p>
-                                    <button id="save-button-hd" type="submit" class="btn btn-lg btn-info btn-block">
-                                        <i class="fa fa-check btn-icon font-20 edit-btn"></i><span
-                                            id="save-button-title">ارسال</span>
-                                    </button>
-                                    <script>
-                                        var max = 10000;
-                                        var textarea = document.querySelector('textarea');
-                                        var info = document.querySelector('#info');
-
-                                        //Init the count for the first time
-                                        info.textContent = max - textarea.value.length;
-
-                                        textarea.addEventListener('input', function () {
-                                            info.textContent = max - this.value.length;
-                                        })
-                                    </script>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+                    {% endif %}
+                    {% include 'ui/travelogue-form.html' %}
                 </section>
 
             </div>
