@@ -164,30 +164,9 @@ def CategoryTourList(request, slug, id):
     tour_cities = []
     dates = []
 
-    # for tour in tourlist:
-    #     packages.append(
-    #    Package.objects.filter(TourName=tour).order_by('DoubleBedPrice', 'DoubleBedPrice_doller')
-    #     )
-
-    #     tour_cities.append(
-    #     list(TourCity.objects.filter(TourName=tour).select_related('Airline', 'FromAirport', 'ToAirport'))
-    #     )
-
-    #     dates.append(
-    #     date_plan.objects.filter(tour=tour).count()
-    #    )
-
     tour_ids = [tour.id for tour in tourlist]
-
-    packages_qs = Package.objects.filter(
-        TourName__in=tour_ids, exclusive_date_plan__isnull=True
-    ).order_by('DoubleBedPrice', 'DoubleBedPrice_doller')
     cities_qs = list(TourCity.objects.filter(TourName__in=tour_ids).select_related('Airline', 'FromAirport', 'ToAirport'))
     dates_qs = date_plan.objects.filter(tour__in=tour_ids).values('tour_id').annotate(cnt=M.Count('id'))
-
-    packages_map = {}
-    for p in packages_qs:
-        packages_map.setdefault(p.TourName_id, []).append(p)
 
     cities_map = {}
     for c in cities_qs:
@@ -209,6 +188,7 @@ def CategoryTourList(request, slug, id):
         'Search': forms,
         'all_faqs': faqs,
         'country': menu,
+        'country_tour_listing': True,
         'set': theme_setting,
         'cities': contry_cities,
         'cities_post': contry_cities_post,

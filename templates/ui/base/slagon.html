@@ -50,7 +50,7 @@
                         {{ country }}
                     </p>
                     <div class="article-body">
-                        {{ country.Description |safe }}
+                        {% if country_tour_listing %}{{ country.Description|lazy_body_images }}{% else %}{{ country.Description|safe }}{% endif %}
                     </div>
                 </div>
             </div>

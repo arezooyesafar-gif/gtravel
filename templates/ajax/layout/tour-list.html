@@ -2,6 +2,11 @@
 {% load jalali_tags %}{% load humanize %}
 <div class="tour-box modern-tour-list">
 {% for tours,packages,cities,dates in pubTours %}
+    {% if tours.TourImage %}
+        {% img_url_at tours.TourImage 768 as card_image %}
+        {% srcset_budget tours.TourImage '480,768' as card_srcset %}
+        {% img_dimensions tours.TourImage as card_dimensions %}
+    {% endif %}
     <div class="col-lg-12 tour_grid modern-tour-grid no-padding"
          data-price="{% if packages.0.Pcry == 'تومان' %}{{ packages.0.DoubleBedPrice|default:0 }}{% else %}0{% endif %}"
          data-dollar="{% if packages.0.Pcry != 'تومان' %}{{ packages.0.DoubleBedPrice|default:0 }}{% else %}{{ packages.0.DoubleBedPrice_doller|default:0 }}{% endif %}"
@@ -31,7 +36,7 @@
                             {% endif %}
                     {% endif %}
                     {% if tours.TourImage %}
-                        <img class="tour-main-img horzental" src="{% img_url_at tours.TourImage 768 %}"{% srcset_budget tours.TourImage '480,768' as card_srcset %}{% if card_srcset %} srcset="{{ card_srcset }}" sizes="(max-width: 991px) calc(100vw - 40px), 558px"{% endif %} alt="{{ tours.Title }}" {% img_dimensions tours.TourImage %} loading="lazy" decoding="async">
+                        <img class="tour-main-img horzental" src="{{ card_image }}"{% if card_srcset %} srcset="{{ card_srcset }}" sizes="(max-width: 991px) calc(100vw - 40px), 558px"{% endif %} alt="{{ tours.Title }}" {{ card_dimensions }} loading="lazy" decoding="async">
                     {% else %}
                         <img loading="lazy" class="tour-main-img horzental" src="/static/asset/css/images/No_Image_Available.jpg"  alt="{{ tours.Title }}">
                     {% endif %}
@@ -181,7 +186,7 @@
         <article class="modern-tour-card">
             <div class="modern-tour-card__image">
                 {% if tours.TourImage %}
-                    <img class="tour-main-img horzental" src="{% img_url_at tours.TourImage 768 %}"{% srcset_budget tours.TourImage '480,768' as card_srcset %}{% if card_srcset %} srcset="{{ card_srcset }}" sizes="(max-width: 991px) calc(100vw - 40px), 558px"{% endif %} alt="{{ tours.Title }}" {% img_dimensions tours.TourImage %} loading="lazy" decoding="async">
+                    <img class="tour-main-img horzental" src="{{ card_image }}"{% if card_srcset %} srcset="{{ card_srcset }}" sizes="(max-width: 991px) calc(100vw - 40px), 558px"{% endif %} alt="{{ tours.Title }}" {{ card_dimensions }} {% if country_tour_listing and forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
                 {% else %}
                     <img class="tour-main-img horzental" src="/static/asset/css/images/No_Image_Available.jpg" alt="{{ tours.Title }}" loading="lazy">
                 {% endif %}

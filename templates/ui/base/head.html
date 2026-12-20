@@ -94,7 +94,7 @@ window.__lateQueue = [];
 window.__onLate = function (fn) { if (window.__lateReady) { fn(); } else { window.__lateQueue.push(fn); } };
 </script>
 {% else %}
-<script src="/static/slider/vendors/jquery.min.js"></script>
+<script src="/static/slider/vendors/jquery.min.js"{% if defer_jquery %} defer{% endif %}></script>
 <script src="/static/asset/js/menu.js" defer></script>
 {% endif %}
 {% if not skip_slider %}<link rel="preload" as="style" href="/static/slider/css/docs.theme.min.css" onload="this.onload=null;this.rel='stylesheet'">

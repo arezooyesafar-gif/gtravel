@@ -4,6 +4,7 @@ import os
 
 import html as html_lib
 import re
+from html.parser import HTMLParser
 from urllib.parse import unquote
 
 from django import template
@@ -235,6 +236,45 @@ BODY_BUILD_BUDGET = 2
 
 def _has_attr(tag_lower, attr):
     return re.search(r"\s%s\s*=" % attr, tag_lower) is not None
+
+
+@register.filter(is_safe=True)
+def lazy_body_images(value):
+    """Defer article images with declared dimensions while preserving the original HTML."""
+    html = str(value)
+    if "<img" not in html.lower():
+        return mark_safe(html)
+
+    line_offsets = [0, *(match.end() for match in re.finditer("\n", html))]
+    insertions = []
+
+    class ImageParser(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag != "img":
+                return
+            attributes = dict(attrs)
+            if "loading" in attributes or not all(
+                re.fullmatch(r"[1-9][0-9]*", attributes.get(name) or "")
+                for name in ("width", "height")
+            ):
+                return
+            line, column = self.getpos()
+            insertions.append(line_offsets[line - 1] + column + len("<img"))
+
+    parser = ImageParser()
+    try:
+        parser.feed(html)
+        parser.close()
+    except (AssertionError, ValueError):
+        return mark_safe(html)
+
+    chunks = []
+    previous = 0
+    for insertion in insertions:
+        chunks.extend((html[previous:insertion], ' loading="lazy"'))
+        previous = insertion
+    chunks.append(html[previous:])
+    return mark_safe("".join(chunks))
 
 
 def _body_image_name(src, media_url):
