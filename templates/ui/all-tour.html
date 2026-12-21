@@ -115,6 +115,56 @@
     {% endif %}
     <noscript><style>.owl-dest-city,.owl-dest{display:flex !important;flex-wrap:nowrap;overflow-x:auto;gap:12px;padding:10px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}.owl-dest-city::-webkit-scrollbar,.owl-dest::-webkit-scrollbar{display:none}.owl-dest-city>div,.owl-dest>div{flex:0 0 144px;width:90px;overflow:hidden;text-align:center}.owl-dest>div img{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto}</style></noscript>
 
+    {% if country and cities %}
+    <style id="country-tour-city-carousel-stability">
+        /* Match the carousel row while Owl is still initializing. */
+        .owl-dest-city:not(.owl-loaded) {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: calc((100% - 10px) / 2);
+            column-gap: 10px;
+            overflow: hidden;
+            visibility: hidden;
+            margin-top: 7px;
+        }
+
+        /* Keep room for the pagination when more cities are available than slots. */
+        @media (width < 1000px) {
+            .owl-dest-city:not(.owl-loaded):has(> :nth-child(3)) { padding-bottom: 36px; }
+        }
+
+        @media (min-width: 1000px) {
+            .owl-dest-city:not(.owl-loaded) { grid-auto-columns: calc((100% - 30px) / 4); }
+            .owl-dest-city:not(.owl-loaded):has(> :nth-child(5)) { padding-bottom: 36px; }
+        }
+
+        /* Keep the same dimensions if the carousel theme finishes loading after its script. */
+        .owl-dest-city.owl-loaded { margin-top: 7px; }
+        .owl-dest-city .owl-stage-outer { position: relative; overflow: hidden; }
+        .owl-dest-city .owl-stage { position: relative; display: flow-root; }
+        .owl-dest-city .owl-item { float: right; }
+        .owl-dest-city .owl-nav.disabled,
+        .owl-dest-city .owl-dots.disabled { display: none; }
+        .owl-dest-city .owl-nav.disabled + .owl-dots { margin-top: 10px; }
+        .owl-dest-city .owl-dots { text-align: center; }
+        .owl-dest-city button.owl-dot {
+            display: inline-block;
+            padding: 0;
+            border: 0;
+            background: none;
+            font: inherit;
+        }
+        .owl-dest-city .owl-dot span {
+            display: block;
+            width: 10px;
+            height: 10px;
+            margin: 5px 7px;
+        }
+    </style>
+    <noscript>
+        <style>.owl-dest-city:not(.owl-loaded) { visibility: visible; padding-bottom: 0; }</style>
+    </noscript>
+    {% endif %}
 </head>
 <body>
 {% include 'ui/base/header.html' %}
