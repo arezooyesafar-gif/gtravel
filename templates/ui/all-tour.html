@@ -9,11 +9,24 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% comment %}country-tour critical assets{% endcomment %}
+    {% if request.resolver_match.url_name == 'all-tour-country' %}
+        {% if country.country_iamge %}
+            {% srcset_with_original country.country_iamge "480,672" as country_hero_srcset %}
+            {% if country_hero_srcset %}
+                <link rel="preload" as="image" imagesrcset="{{ country_hero_srcset }}" imagesizes="(max-width: 437px) calc(100vw - 48px), 387px" fetchpriority="high">
+            {% else %}
+                <link rel="preload" as="image" href="{{ country.country_iamge.url }}" fetchpriority="high">
+            {% endif %}
+        {% endif %}
+        <link rel="preload" as="style" href="{% static '/asset/css/layout.css' %}?v=8" media="(max-resolution: 2dppx)">
+        <link rel="preload" as="style" href="/static/asset/css/bootstrap/bootstrap.min.css" media="(max-resolution: 2dppx)">
+    {% endif %}
     {% if country and country.country_iamge %}
-    <link rel="preload"
+    {% if request.resolver_match.url_name != 'all-tour-country' %}<link rel="preload"
           as="image"
           href="{{ country.country_iamge.url }}"
-          fetchpriority="high">
+          fetchpriority="high">{% endif %}
     {% endif %}
     <link href="{% static 'assets/css/city-country-media.css' %}" rel="stylesheet">
 
@@ -189,7 +202,7 @@
                         <div class="col-sm-12 col-lg-4">
                             {% if country %}
                                 {% if country.country_iamge %}
-                                    <img class="country_main_image" src="{{ country.country_iamge.url }}" alt="تورهای {{ country.TitleC }}" fetchpriority="high" loading="eager" decoding="async" width="387" height="192">
+                                    <img class="country_main_image" src="{{ country.country_iamge.url }}" alt="تورهای {{ country.TitleC }}" fetchpriority="high" loading="eager" decoding="async" width="387" height="192"{% if country_hero_srcset %} srcset="{{ country_hero_srcset }}" sizes="(max-width: 437px) calc(100vw - 48px), 387px"{% endif %}>
                                 {% endif %}
                             {% else %}
                                 <img class="country_main_image d-sm-none d-lg-block" src="/static/asset/css/images/world-map.webp" alt="نقشه مقاصد تور آرزوی سفر" width="524" height="261" fetchpriority="high" decoding="async">
