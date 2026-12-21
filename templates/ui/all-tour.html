@@ -165,6 +165,24 @@
         <style>.owl-dest-city:not(.owl-loaded) { visibility: visible; padding-bottom: 0; }</style>
     </noscript>
     {% endif %}
+    {% if request.resolver_match.url_name == 'all-tour-country' %}
+    <style id="country-tour-stable-sidebar">
+        /* On mobile the sidebar follows the results visually, even though its HTML comes first. */
+        @media (width >= 375px) and (width < 992px) {
+            .tour_list_page:not(:has([data-tour-results-ready])) .tour-listing-sidebar {
+                visibility: hidden;
+            }
+        }
+
+        /* Keep the same initial grid if an older inline carousel rule is present. */
+        @media (scripting: enabled) {
+            html:has(> head > #country-tour-city-carousel-stability) .destinaton_selector .owl-dest-city.owl-carousel:not(.owl-loaded) {
+                display: grid !important;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+    {% endif %}
 </head>
 <body>
 {% include 'ui/base/header.html' %}
@@ -726,6 +744,7 @@
                 </div>
             </div>
         </div>
+        {% if request.resolver_match.url_name == 'all-tour-country' %}<template data-tour-results-ready></template>{% endif %}
     </section>
 
     <div id="tourDatesModal" class="tdm-overlay" onclick="closeTourDatesModal()">
